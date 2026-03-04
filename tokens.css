@@ -1,0 +1,164 @@
+/* ============================================================
+   Bananagun Design System — Design Tokens
+   Source: Figma → 🎨 Bananagun Style Guide (variables)
+   ============================================================
+
+   Usage: import this file at the root of your app (e.g. in
+   globals.css or layout.tsx).
+
+   All tokens are exposed as CSS custom properties so they can
+   be consumed by Tailwind (via tailwind.config.ts) and also
+   used directly in inline styles or vanilla CSS.
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     BRAND
+     ---------------------------------------------------------- */
+  --color-brand:          #FFCE4F;   /* primary yellow CTA */
+  --color-brand-hover:    #FFD96B;   /* +8% lightness */
+  --color-brand-active:   #F5C235;   /* -5% lightness */
+
+  /* ----------------------------------------------------------
+     BACKGROUND
+     ---------------------------------------------------------- */
+  --color-bg-primary:     #101010;   /* page / app shell bg */
+  --color-bg-secondary:   #1A1A1A;   /* card / panel bg */
+
+  /* ----------------------------------------------------------
+     FOREGROUND (icons, text on coloured surfaces)
+     ---------------------------------------------------------- */
+  --color-fg-primary:     #EAE8E1;   /* 900 – high emphasis */
+  --color-fg-secondary:   #A6A6A6;   /* 700 – medium emphasis */
+  --color-fg-brand:       #FFCE4F;   /* brand accent */
+  --color-fg-success:     #3ED69E;   /* success */
+  --color-fg-error:       #FF4B60;   /* error text/icon */
+  --color-fg-error-secondary: #FF6678; /* error border */
+  --color-fg-white:       #FFFFFF;
+
+  /* ----------------------------------------------------------
+     TEXT
+     ---------------------------------------------------------- */
+  --color-text-primary:   #D9D9D9;   /* 900 */
+  --color-text-secondary: #A6A6A6;   /* 700 */
+  --color-text-tertiary:  #616161;   /* 600 – disabled / hint */
+
+  /* ----------------------------------------------------------
+     BORDER
+     ---------------------------------------------------------- */
+  --color-border-primary:     #262626;   /* subtle dividers */
+  --color-border-input:       #474747;   /* input / component border default */
+  --color-border-input-hover: #808080;   /* input border hover / focus */
+
+  /* ----------------------------------------------------------
+     ALPHA — white overlays (named "alpha-black" in Figma
+     because they sit on a dark bg — white at various opacities)
+     ---------------------------------------------------------- */
+  --color-alpha-5:   rgba(255, 255, 255, 0.05);
+  --color-alpha-10:  rgba(255, 255, 255, 0.10);
+  --color-alpha-15:  rgba(255, 255, 255, 0.15);
+  --color-alpha-20:  rgba(255, 255, 255, 0.20);
+  --color-alpha-30:  rgba(255, 255, 255, 0.30);
+  --color-alpha-40:  rgba(255, 255, 255, 0.40);
+  --color-alpha-50:  rgba(255, 255, 255, 0.50);
+  --color-alpha-70:  rgba(255, 255, 255, 0.70);
+  --color-alpha-80:  rgba(255, 255, 255, 0.80);
+  --color-alpha-90:  rgba(255, 255, 255, 0.90);
+  --color-alpha-100: rgba(255, 255, 255, 1.00);
+
+  /* ----------------------------------------------------------
+     ALPHA — dark overlays (named "alpha-white" in Figma)
+     ---------------------------------------------------------- */
+  --color-alpha-dark-50:  rgba(21, 20, 20, 0.50);
+  --color-alpha-dark-100: #101010;
+
+  /* ----------------------------------------------------------
+     UTILITY GRAYS (component-level surface tokens)
+     ---------------------------------------------------------- */
+  --color-gray-100: #1E1E1E;   /* subtle surface */
+  --color-gray-300: #2F2F2F;   /* medium surface */
+  --color-gray-400: #474747;   /* border default  ← = border-input */
+  --color-gray-600: #808080;   /* border active / placeholder */
+
+  /* ----------------------------------------------------------
+     SEMANTIC — success
+     ---------------------------------------------------------- */
+  --color-success:        #3ED69E;
+  --color-success-border: #32AB7E;
+
+  /* ----------------------------------------------------------
+     SHADOW
+     ---------------------------------------------------------- */
+  --shadow-sm: 0px 1px 2px rgba(16, 24, 40, 0.06),
+               0px 1px 3px rgba(16, 24, 40, 0.10);
+  --shadow-blur: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+
+  /* ----------------------------------------------------------
+     SPACING (mirrors Figma spacing scale)
+     ---------------------------------------------------------- */
+  --space-none: 0px;
+  --space-xxs:  2px;
+  --space-xs:   4px;
+  --space-sm:   6px;
+  --space-md:   8px;
+  --space-lg:  12px;
+  --space-xl:  16px;
+  --space-2xl: 20px;
+  --space-3xl: 24px;
+  --space-4xl: 32px;
+  --space-6xl: 48px;
+  --space-7xl: 64px;
+
+  /* ----------------------------------------------------------
+     BORDER RADIUS
+     ---------------------------------------------------------- */
+  --radius-xxs:  2px;
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-3xl: 20px;
+  --radius-full: 9999px;
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — font families
+     ---------------------------------------------------------- */
+  --font-ui:   'Switzer Variable', sans-serif;  /* all UI text */
+  --font-logo: 'Heliuk Pliable', sans-serif;    /* wordmark only */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — font sizes
+     ---------------------------------------------------------- */
+  --text-tiny:    10px;   /* badge labels, captions */
+  --text-xxs:     12px;   /* small labels, secondary text */
+  --text-xs:      14px;   /* body / button text */
+  --text-sm:      16px;   /* small headings */
+  --text-xl:      20px;   /* section headings */
+  --text-display: 60px;   /* hero / display */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — line heights
+     ---------------------------------------------------------- */
+  --leading-tight:  12px;   /* tiny */
+  --leading-snug:   14px;   /* xs buttons */
+  --leading-normal: 18px;   /* xxs / xs body */
+  --leading-relaxed:24px;   /* sm body */
+  --leading-loose:  30px;   /* xl body */
+  --leading-display:72px;   /* display */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — letter spacing
+     ---------------------------------------------------------- */
+  --tracking-normal:  0px;      /* most text */
+  --tracking-tight:  -0.24px;   /* Text xxs/Regular No Caps (12px) */
+  --tracking-tighter:-0.28px;   /* Text xs/Regular No Caps  (14px) */
+  --tracking-wide:    0.40px;   /* tiny labels / badges (uppercase) */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — font weights
+     ---------------------------------------------------------- */
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+}

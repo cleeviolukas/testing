@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bananagun Component Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            switzer: ['Inter', 'sans-serif'],
+            logo:    ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: 'var(--color-brand)',
+              hover:   'var(--color-brand-hover)',
+              active:  'var(--color-brand-active)',
+            },
+            bg: {
+              primary:   'var(--color-bg-primary)',
+              secondary: 'var(--color-bg-secondary)',
+            },
+            fg: {
+              primary:        'var(--color-fg-primary)',
+              secondary:      'var(--color-fg-secondary)',
+              brand:          'var(--color-fg-brand)',
+              success:        'var(--color-fg-success)',
+              error:          'var(--color-fg-error)',
+              'error-border': 'var(--color-fg-error-secondary)',
+              white:          'var(--color-fg-white)',
+            },
+            text: {
+              primary:   'var(--color-text-primary)',
+              secondary: 'var(--color-text-secondary)',
+              tertiary:  'var(--color-text-tertiary)',
+            },
+            border: {
+              DEFAULT:       'var(--color-border-primary)',
+              primary:       'var(--color-border-primary)',
+              input:         'var(--color-border-input)',
+              'input-hover': 'var(--color-border-input-hover)',
+            },
+            alpha: {
+              5:   'var(--color-alpha-5)',
+              10:  'var(--color-alpha-10)',
+              15:  'var(--color-alpha-15)',
+              20:  'var(--color-alpha-20)',
+              30:  'var(--color-alpha-30)',
+              50:  'var(--color-alpha-50)',
+              70:  'var(--color-alpha-70)',
+              80:  'var(--color-alpha-80)',
+              100: 'var(--color-alpha-100)',
+            },
+            'alpha-dark': {
+              50:  'var(--color-alpha-dark-50)',
+              100: 'var(--color-alpha-dark-100)',
+            },
+            gray: {
+              100: 'var(--color-gray-100)',
+              300: 'var(--color-gray-300)',
+              400: 'var(--color-gray-400)',
+              600: 'var(--color-gray-600)',
+            },
+            success: {
+              DEFAULT: 'var(--color-success)',
+              border:  'var(--color-success-border)',
+            },
+            error: {
+              DEFAULT: 'var(--color-fg-error)',
+              border:  'var(--color-fg-error-secondary)',
+            },
+          },
+          fontSize: {
+            'tiny':    ['var(--text-tiny)',    { lineHeight: 'var(--leading-tight)',   letterSpacing: 'var(--tracking-wide)' }],
+            'xxs':     ['var(--text-xxs)',     { lineHeight: 'var(--leading-normal)' }],
+            'xs':      ['var(--text-xs)',      { lineHeight: 'var(--leading-normal)' }],
+            'sm':      ['var(--text-sm)',      { lineHeight: 'var(--leading-relaxed)' }],
+            'xl-text': ['var(--text-xl)',      { lineHeight: 'var(--leading-loose)' }],
+            'display': ['var(--text-display)', { lineHeight: 'var(--leading-display)' }],
+          },
+          letterSpacing: {
+            normal:  'var(--tracking-normal)',
+            tight:   'var(--tracking-tight)',
+            tighter: 'var(--tracking-tighter)',
+            wide:    'var(--tracking-wide)',
+          },
+          borderRadius: {
+            'xxs':  'var(--radius-xxs)',
+            'xs':   'var(--radius-xs)',
+            'sm':   'var(--radius-sm)',
+            'md':   'var(--radius-md)',
+            '3xl':  'var(--radius-3xl)',
+            'full': '9999px',
+          },
+          boxShadow: {
+            'sm':   'var(--shadow-sm)',
+            'blur': 'var(--shadow-blur)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: var(--color-bg-primary); color: var(--color-fg-white); font-family: 'Inter', sans-serif; }
+    .section-label { color: var(--color-alpha-30); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .divider { border-color: var(--color-alpha-10); margin: 40px 0; }
+
+    /* ── Tabs JS ── */
+    .tab-trigger { cursor: pointer; border: 1px solid transparent; }
+    .tab-trigger:hover { background: var(--color-alpha-5); color: var(--color-alpha-50); }
+    .tab-trigger[data-state=active] { color: var(--color-fg-white); background: var(--color-alpha-10); border-color: var(--color-alpha-10); }
+    .tab-trigger[data-state=active]:hover { background: var(--color-alpha-10); color: var(--color-fg-white); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Line tabs override */
+    .tabs-line .tab-trigger { border-radius: 0; border: none; border-bottom: 1px solid var(--color-alpha-10); background: transparent !important; }
+    .tabs-line .tab-trigger:hover { background: transparent !important; color: var(--color-alpha-50); }
+    .tabs-line .tab-trigger[data-state=active] { border-bottom: 1px solid var(--color-fg-white); background: transparent !important; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- HEADER (full width, outside max-w wrapper) -->
+  <!-- ══════════════════════════════════════════ -->
+  <section class="mb-10">
+    <div style="background:#101010;border-bottom:1px solid rgba(255,255,255,0.07)">
+      <div class="section-label px-8 pt-4" style="margin-bottom:8px">Header navigation — states</div>
+
+      <!-- Login=False -->
+      <div class="px-4 pb-2">
+        <div class="section-label" style="font-size:10px;margin-bottom:4px;padding-left:4px">Login=False</div>
+        <div id="hdr-loggedout"></div>
+      </div>
+
+      <!-- Login=True, SOL -->
+      <div class="px-4 pb-2">
+        <div class="section-label" style="font-size:10px;margin-bottom:4px;padding-left:4px">Login=True, Chain=SOL</div>
+        <div id="hdr-sol"></div>
+      </div>
+
+      <!-- Login=True, Active nav hover -->
+      <div class="px-4 pb-4">
+        <div class="section-label" style="font-size:10px;margin-bottom:4px;padding-left:4px">Login=True, Active=Trenches (hover state)</div>
+        <div id="hdr-active"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto space-y-16 px-12 pb-12">
+
+    <!-- Header -->
+    <div>
+      <h1 class="text-2xl font-bold font-switzer mb-1">Bananagun Design System</h1>
+      <p class="text-alpha-50 text-sm">Component Preview</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- BUTTONS                                    -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Button</h2>
+
+      <!-- Hierarchy -->
+      <div class="mb-10">
+        <div class="section-label">Hierarchy</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Primary -->
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-brand text-bg-primary hover:bg-brand-hover active:bg-brand-active disabled:pointer-events-none disabled:opacity-40">
+            Primary
+          </button>
+          <!-- Secondary -->
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-alpha-10 border border-alpha-10 text-fg-white hover:bg-alpha-15 hover:border-alpha-15 active:bg-alpha-20">
+            Secondary
+          </button>
+          <!-- Tertiary -->
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-transparent border border-alpha-15 text-fg-white hover:border-alpha-20 hover:bg-alpha-5 active:bg-alpha-10">
+            Tertiary
+          </button>
+          <!-- Ghost -->
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-transparent text-fg-white hover:bg-alpha-5 active:bg-alpha-10">
+            Ghost
+          </button>
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="mb-10">
+        <div class="section-label">Sizes — Primary</div>
+        <div class="flex flex-wrap items-end gap-3">
+          <button class="relative inline-flex items-center justify-center gap-1 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-5 px-3 text-tiny bg-brand text-bg-primary hover:bg-brand-hover">XS</button>
+          <button class="relative inline-flex items-center justify-center gap-1.5 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-6 px-4 text-xxs bg-brand text-bg-primary hover:bg-brand-hover">SM</button>
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-brand text-bg-primary hover:bg-brand-hover">MD</button>
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-10 px-6 text-xs bg-brand text-bg-primary hover:bg-brand-hover">LG</button>
+        </div>
+      </div>
+
+      <!-- Icon Leading -->
+      <div class="mb-10">
+        <div class="section-label">With Icons</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-brand text-bg-primary hover:bg-brand-hover">
+            <span class="shrink-0 text-[16px]">↑</span>
+            Send
+          </button>
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-alpha-10 border border-alpha-10 text-fg-white hover:bg-alpha-15">
+            Settings
+            <span class="shrink-0 text-[16px]">⚙</span>
+          </button>
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-transparent border border-alpha-15 text-fg-white hover:border-alpha-20 hover:bg-alpha-5">
+            <span class="shrink-0 text-[16px]">+</span>
+            Add Token
+          </button>
+        </div>
+      </div>
+
+      <!-- Icon Only -->
+      <div class="mb-10">
+        <div class="section-label">Icon Only</div>
+        <div class="flex flex-wrap items-end gap-3">
+          <button class="relative inline-flex items-center justify-center rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-5 w-5 text-tiny bg-brand text-bg-primary hover:bg-brand-hover">★</button>
+          <button class="relative inline-flex items-center justify-center rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-6 w-6 text-xxs bg-alpha-10 border border-alpha-10 text-fg-white hover:bg-alpha-15">⚙</button>
+          <button class="relative inline-flex items-center justify-center rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 w-8 text-xxs bg-transparent border border-alpha-15 text-fg-white hover:bg-alpha-5">+</button>
+          <button class="relative inline-flex items-center justify-center rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-10 w-10 text-xs bg-transparent text-fg-white hover:bg-alpha-5">✕</button>
+        </div>
+      </div>
+
+      <!-- Badge + Disabled -->
+      <div class="mb-2">
+        <div class="section-label">Badge &amp; Disabled</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-alpha-10 border border-alpha-10 text-fg-white hover:bg-alpha-15">
+            Alerts
+            <span class="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-tiny font-bold text-bg-primary leading-none">3</span>
+          </button>
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-brand text-bg-primary pointer-events-none opacity-40" disabled>
+            Processing...
+          </button>
+          <button class="relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold uppercase tracking-wide transition-all duration-150 font-switzer h-8 px-5 text-xxs bg-transparent border border-alpha-15 text-fg-white pointer-events-none opacity-40" disabled>
+            Disabled
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- TABS                                       -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Tabs</h2>
+
+      <!-- Primary MD -->
+      <div class="mb-10">
+        <div class="section-label">Primary — MD</div>
+        <div class="inline-flex items-center gap-1 rounded-sm p-1 border border-alpha-10" role="tablist" data-tabs="primary-md">
+          <button role="tab" data-state="active" data-tab="t1" data-group="primary-md" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-8 px-4 text-xxs">
+            Markets
+          </button>
+          <button role="tab" data-state="inactive" data-tab="t2" data-group="primary-md" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-8 px-4 text-xxs">
+            Portfolio
+            <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-tiny font-medium border-alpha-10 bg-alpha-10 text-alpha-70">3</span>
+          </button>
+          <button role="tab" data-state="inactive" data-tab="t3" data-group="primary-md" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-8 px-4 text-xxs">
+            History
+          </button>
+        </div>
+        <div class="mt-3 text-sm text-alpha-50">
+          <div class="tab-content active" data-content="t1" data-group="primary-md">Markets content panel</div>
+          <div class="tab-content" data-content="t2" data-group="primary-md">Portfolio content panel</div>
+          <div class="tab-content" data-content="t3" data-group="primary-md">History content panel</div>
+        </div>
+      </div>
+
+      <!-- Ghost SM -->
+      <div class="mb-10">
+        <div class="section-label">Ghost — SM</div>
+        <div class="inline-flex items-center gap-1 rounded-sm p-1 bg-transparent" role="tablist" data-tabs="ghost-sm">
+          <button role="tab" data-state="active" data-tab="g1" data-group="ghost-sm" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-6 px-3 text-xxs">
+            All
+          </button>
+          <button role="tab" data-state="inactive" data-tab="g2" data-group="ghost-sm" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-6 px-3 text-xxs">
+            Tokens
+          </button>
+          <button role="tab" data-state="inactive" data-tab="g3" data-group="ghost-sm" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-6 px-3 text-xxs">
+            NFTs
+          </button>
+        </div>
+      </div>
+
+      <!-- Dark MD -->
+      <div class="mb-10">
+        <div class="section-label">Dark — MD</div>
+        <div class="inline-flex items-center gap-1 rounded-sm p-1 bg-alpha-dark-50" role="tablist" data-tabs="dark-md">
+          <button role="tab" data-state="active" data-tab="d1" data-group="dark-md" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-8 px-4 text-xxs">
+            Chart
+          </button>
+          <button role="tab" data-state="inactive" data-tab="d2" data-group="dark-md" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-8 px-4 text-xxs">
+            Order Book
+          </button>
+          <button role="tab" data-state="inactive" data-tab="d3" data-group="dark-md" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-8 px-4 text-xxs">
+            Trades
+          </button>
+        </div>
+      </div>
+
+      <!-- Line XS -->
+      <div class="mb-10">
+        <div class="section-label">Line — XS</div>
+        <div class="tabs-line inline-flex items-center gap-0 rounded-none p-0" role="tablist" data-tabs="line-xs">
+          <button role="tab" data-state="active" data-tab="l1" data-group="line-xs" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-5 px-2 text-tiny">
+            All
+          </button>
+          <button role="tab" data-state="inactive" data-tab="l2" data-group="line-xs" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-5 px-2 text-tiny">
+            Gainers
+          </button>
+          <button role="tab" data-state="inactive" data-tab="l3" data-group="line-xs" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-5 px-2 text-tiny">
+            Losers
+          </button>
+          <button role="tab" data-state="inactive" data-tab="l4" data-group="line-xs" onclick="switchTab(this)"
+            class="tab-trigger relative inline-flex flex-1 items-center justify-center gap-2 font-switzer font-semibold uppercase tracking-wide transition-all duration-150 select-none outline-none text-alpha-30 h-5 px-2 text-tiny">
+            New
+          </button>
+        </div>
+      </div>
+
+      <!-- All sizes -->
+      <div class="mb-2">
+        <div class="section-label">All Sizes — Primary</div>
+        <div class="flex flex-col gap-3">
+          <!-- XS -->
+          <div class="inline-flex items-center gap-1 rounded-sm p-1 border border-alpha-10 w-fit">
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-5 px-2 text-tiny" data-state="active">XS Tab</button>
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-5 px-2 text-tiny">XS Tab</button>
+          </div>
+          <!-- SM -->
+          <div class="inline-flex items-center gap-1 rounded-sm p-1 border border-alpha-10 w-fit">
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-6 px-3 text-xxs" data-state="active">SM Tab</button>
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-6 px-3 text-xxs">SM Tab</button>
+          </div>
+          <!-- MD -->
+          <div class="inline-flex items-center gap-1 rounded-sm p-1 border border-alpha-10 w-fit">
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-8 px-4 text-xxs" data-state="active">MD Tab</button>
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-8 px-4 text-xxs">MD Tab</button>
+          </div>
+          <!-- LG -->
+          <div class="inline-flex items-center gap-1 rounded-sm p-1 border border-alpha-10 w-fit">
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-10 px-6 text-xs" data-state="active">LG Tab</button>
+            <button class="tab-trigger relative inline-flex items-center justify-center rounded-sm font-switzer font-semibold uppercase tracking-wide transition-all duration-150 text-alpha-30 h-10 px-6 text-xs">LG Tab</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- BADGE                                      -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Badge</h2>
+
+      <!-- Type × Default -->
+      <div class="mb-10">
+        <div class="section-label">Type — Default (pill)</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Primary -->
+          <span class="inline-flex items-center font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full px-3 py-[6px] bg-brand/10 border border-brand text-brand hover:bg-brand/20 transition-colors duration-150">Label</span>
+          <!-- Secondary -->
+          <span class="inline-flex items-center font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full px-3 py-[6px] bg-alpha-10 border border-alpha-10 text-alpha-70 hover:bg-alpha-15 transition-colors duration-150">Label</span>
+          <!-- Blur -->
+          <span class="inline-flex items-center font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full px-3 py-[6px] bg-gray-300/85 border border-alpha-10 text-alpha-70 backdrop-blur-[4px] shadow-blur transition-colors duration-150">Label</span>
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="mb-10">
+        <div class="section-label">Sizes — Primary Default</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full px-2 py-[3px] bg-brand/10 border border-brand text-brand">SM</span>
+          <span class="inline-flex items-center font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full px-3 py-[4px] bg-brand/10 border border-brand text-brand">MD</span>
+          <span class="inline-flex items-center font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full px-3 py-[6px] bg-brand/10 border border-brand text-brand">LG</span>
+        </div>
+      </div>
+
+      <!-- Token variant -->
+      <div class="mb-10">
+        <div class="section-label">Variant — Token</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Primary Token -->
+          <span class="inline-flex items-center gap-1 font-switzer font-semibold uppercase tracking-wide text-tiny rounded-sm pl-1.5 pr-2 py-[6px] bg-brand/10 border border-brand text-brand transition-colors duration-150 hover:bg-brand/20">
+            <span class="inline-flex items-center justify-center rounded-xs border border-alpha-20 p-px shrink-0 bg-alpha-dark-50">
+              <img src="https://www.figma.com/api/mcp/asset/ffe8281c-18f2-4106-b0cf-18a4c334d238" class="size-[24px] rounded-xxs object-cover" alt="" />
+            </span>
+            Bonk
+          </span>
+          <!-- Secondary Token -->
+          <span class="inline-flex items-center gap-1 font-switzer font-semibold uppercase tracking-wide text-tiny rounded-sm pl-1.5 pr-2 py-[6px] bg-alpha-10 border border-alpha-10 text-alpha-70 transition-colors duration-150 hover:bg-alpha-15">
+            <span class="inline-flex items-center justify-center rounded-xs border border-alpha-20 p-px shrink-0 bg-alpha-dark-50">
+              <img src="https://www.figma.com/api/mcp/asset/ffe8281c-18f2-4106-b0cf-18a4c334d238" class="size-[24px] rounded-xxs object-cover" alt="" />
+            </span>
+            Bonk
+          </span>
+          <!-- Blur Token -->
+          <span class="inline-flex items-center gap-1 font-switzer font-semibold uppercase tracking-wide text-tiny rounded-sm pl-1.5 pr-2 py-[6px] bg-gray-300/85 border border-alpha-10 text-alpha-70 backdrop-blur-[4px] shadow-blur transition-colors">
+            <span class="inline-flex items-center justify-center rounded-xs border border-alpha-20 p-px shrink-0 bg-alpha-dark-50">
+              <img src="https://www.figma.com/api/mcp/asset/ffe8281c-18f2-4106-b0cf-18a4c334d238" class="size-[24px] rounded-xxs object-cover" alt="" />
+            </span>
+            Bonk
+          </span>
+        </div>
+      </div>
+
+      <!-- Wallet variant -->
+      <div class="mb-10">
+        <div class="section-label">Variant — Wallet</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1 font-switzer font-semibold uppercase tracking-wide text-tiny rounded-sm pl-1.5 pr-2 py-[6px] bg-brand/10 border border-brand text-brand transition-colors hover:bg-brand/20">
+            <span class="inline-flex items-center justify-center rounded-xs border border-brand/20 bg-brand/20 size-[14px] shrink-0 text-tiny">🔥</span>
+            Hot
+          </span>
+          <span class="inline-flex items-center gap-1 font-switzer font-semibold uppercase tracking-wide text-tiny rounded-sm pl-1.5 pr-2 py-[6px] bg-alpha-10 border border-alpha-10 text-alpha-70 transition-colors hover:bg-alpha-15">
+            <span class="inline-flex items-center justify-center rounded-xs border border-alpha-10 bg-alpha-10 size-[14px] shrink-0 text-tiny">🔥</span>
+            Hot
+          </span>
+        </div>
+      </div>
+
+      <!-- Chain variant -->
+      <div class="mb-10">
+        <div class="section-label">Variant — Chain</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1 font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full pl-1.5 pr-3 py-[6px] bg-brand/10 border border-brand text-brand transition-colors hover:bg-brand/20">
+            <span class="inline-flex items-center justify-center rounded-full border border-alpha-20 p-px shrink-0 bg-bg-secondary">
+              <img src="https://www.figma.com/api/mcp/asset/920ac6a1-51bd-469a-984a-a5dadc9920c6" class="size-[24px] rounded-full object-cover" alt="" />
+            </span>
+            Solana
+          </span>
+          <span class="inline-flex items-center gap-1 font-switzer font-semibold uppercase tracking-wide text-tiny rounded-full pl-1.5 pr-3 py-[6px] bg-alpha-10 border border-alpha-10 text-alpha-70 transition-colors hover:bg-alpha-15">
+            <span class="inline-flex items-center justify-center rounded-full border border-alpha-20 p-px shrink-0 bg-bg-secondary">
+              <img src="https://www.figma.com/api/mcp/asset/920ac6a1-51bd-469a-984a-a5dadc9920c6" class="size-[24px] rounded-full object-cover" alt="" />
+            </span>
+            Solana
+          </span>
+        </div>
+      </div>
+
+      <!-- Label variant (emoji row) -->
+      <div class="mb-10">
+        <div class="section-label">Variant — Label (emoji row)</div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-0.5 font-switzer font-semibold text-tiny rounded-xs px-2 py-[6px] bg-brand/10 border border-brand text-brand">
+            <span class="size-[14px] inline-flex items-center justify-center">🔥</span>
+            <span class="size-[14px] inline-flex items-center justify-center">🔥</span>
+            <span class="size-[14px] inline-flex items-center justify-center">🔥</span>
+          </span>
+          <span class="inline-flex items-center gap-0.5 font-switzer font-semibold text-tiny rounded-xs px-2 py-[6px] bg-alpha-10 border border-alpha-10 text-alpha-70">
+            <span class="size-[14px] inline-flex items-center justify-center">🔥</span>
+            <span class="size-[14px] inline-flex items-center justify-center">🔥</span>
+          </span>
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- TOGGLE                                     -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Toggle</h2>
+
+      <!--
+        Token reference (all inline-style because Tailwind CDN can't compute
+        opacity fractions on CSS-var-based colors):
+
+        Off default   track: transparent bg, border rgba(255,255,255,0.30)
+        Off default   thumb: rgba(255,255,255,0.30)
+        Off hover     track: rgba(255,255,255,0.10) bg, border rgba(255,255,255,0.30)
+        Off hover     thumb: rgba(255,255,255,0.30)
+        Off disabled  track: rgba(255,255,255,0.05) bg, border rgba(255,255,255,0.10)
+        Off disabled  thumb: rgba(255,255,255,0.10)
+
+        On  default   track: #ffce4fe5  (brand 90%)
+        On  default   thumb: #eae8e1    (fg-white)
+        On  hover     track: #ffce4fb2  (brand 70%)
+        On  hover     thumb: rgba(255,255,255,0.70)
+        On  disabled  track: #ffce4f33  (brand 20%)
+        On  disabled  thumb: rgba(255,255,255,0.15)
+      -->
+
+      <!--
+        Thumb positioning: absolute + translateX
+          SM: off → translateX(0)   on → translateX(16px)  (track 36 - thumb 16 - 2×2px padding = 16)
+          MD: off → translateX(0)   on → translateX(20px)  (track 44 - thumb 20 - 2×2px padding = 20)
+        Smooth slide driven by transition: transform 200ms ease-in-out on thumb.
+      -->
+
+      <!-- States — SM -->
+      <div class="mb-10">
+        <div class="section-label">States — SM</div>
+        <div class="flex flex-wrap items-center gap-6">
+
+          <!-- Off Default -->
+          <span class="rounded-full h-5 w-9" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+            <span class="rounded-full size-4 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+          </span>
+
+          <!-- On Default -->
+          <span class="rounded-full h-5 w-9" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4fe5">
+            <span class="rounded-full size-4 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(16px);background:#eae8e1"></span>
+          </span>
+
+          <!-- Off Hover -->
+          <span class="rounded-full h-5 w-9" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+            <span class="rounded-full size-4 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+          </span>
+
+          <!-- On Hover -->
+          <span class="rounded-full h-5 w-9" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4fb2">
+            <span class="rounded-full size-4 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(16px);background:rgba(255,255,255,0.70)"></span>
+          </span>
+
+          <!-- Off Disabled -->
+          <span class="rounded-full h-5 w-9 opacity-50" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:rgba(255,255,255,0.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+            <span class="rounded-full size-4 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.10)"></span>
+          </span>
+
+          <!-- On Disabled -->
+          <span class="rounded-full h-5 w-9 opacity-50" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4f33">
+            <span class="rounded-full size-4 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(16px);background:rgba(255,255,255,0.15)"></span>
+          </span>
+
+        </div>
+      </div>
+
+      <!-- States — MD -->
+      <div class="mb-10">
+        <div class="section-label">States — MD</div>
+        <div class="flex flex-wrap items-center gap-6">
+
+          <!-- Off Default -->
+          <span class="rounded-full h-6 w-11" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+            <span class="rounded-full size-5 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+          </span>
+
+          <!-- On Default -->
+          <span class="rounded-full h-6 w-11" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4fe5">
+            <span class="rounded-full size-5 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(20px);background:#eae8e1"></span>
+          </span>
+
+          <!-- Off Hover -->
+          <span class="rounded-full h-6 w-11" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+            <span class="rounded-full size-5 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+          </span>
+
+          <!-- On Hover -->
+          <span class="rounded-full h-6 w-11" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4fb2">
+            <span class="rounded-full size-5 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(20px);background:rgba(255,255,255,0.70)"></span>
+          </span>
+
+          <!-- Off Disabled -->
+          <span class="rounded-full h-6 w-11 opacity-50" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:rgba(255,255,255,0.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+            <span class="rounded-full size-5 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.10)"></span>
+          </span>
+
+          <!-- On Disabled -->
+          <span class="rounded-full h-6 w-11 opacity-50" style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4f33">
+            <span class="rounded-full size-5 shadow-sm" style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(20px);background:rgba(255,255,255,0.15)"></span>
+          </span>
+
+        </div>
+      </div>
+
+      <!-- With Label — SM + MD -->
+      <div class="mb-10">
+        <div class="section-label">With Label</div>
+        <div class="flex flex-wrap items-center gap-8">
+
+          <!-- SM Off -->
+          <label class="inline-flex items-center gap-2 cursor-pointer toggle-wrap" data-size="sm">
+            <input type="checkbox" class="sr-only toggle-native" />
+            <span class="toggle-track rounded-full h-5 w-9"
+              style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+              <span class="toggle-thumb rounded-full size-4 shadow-sm"
+                style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+            </span>
+            <span class="toggle-label font-switzer font-medium text-xxs" style="color:var(--color-fg-secondary)">Remember me</span>
+          </label>
+
+          <!-- SM On -->
+          <label class="inline-flex items-center gap-2 cursor-pointer toggle-wrap" data-size="sm">
+            <input type="checkbox" checked class="sr-only toggle-native" />
+            <span class="toggle-track rounded-full h-5 w-9"
+              style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4fe5">
+              <span class="toggle-thumb rounded-full size-4 shadow-sm"
+                style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(16px);background:#eae8e1"></span>
+            </span>
+            <span class="toggle-label font-switzer font-medium text-xxs" style="color:var(--color-fg-white)">Remember me</span>
+          </label>
+
+          <!-- MD Off -->
+          <label class="inline-flex items-center gap-3 cursor-pointer toggle-wrap" data-size="md">
+            <input type="checkbox" class="sr-only toggle-native" />
+            <span class="toggle-track rounded-full h-6 w-11"
+              style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+              <span class="toggle-thumb rounded-full size-5 shadow-sm"
+                style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+            </span>
+            <span class="toggle-label font-switzer font-medium text-xs" style="color:var(--color-fg-secondary)">Remember me</span>
+          </label>
+
+          <!-- MD On -->
+          <label class="inline-flex items-center gap-3 cursor-pointer toggle-wrap" data-size="md">
+            <input type="checkbox" checked class="sr-only toggle-native" />
+            <span class="toggle-track rounded-full h-6 w-11"
+              style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;background:#ffce4fe5">
+              <span class="toggle-thumb rounded-full size-5 shadow-sm"
+                style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(20px);background:#eae8e1"></span>
+            </span>
+            <span class="toggle-label font-switzer font-medium text-xs" style="color:var(--color-fg-white)">Remember me</span>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Interactive -->
+      <div class="mb-2">
+        <div class="section-label">Interactive</div>
+        <div class="flex flex-wrap items-center gap-8">
+
+          <label class="inline-flex items-center gap-2 cursor-pointer toggle-wrap" data-size="sm">
+            <input type="checkbox" class="sr-only toggle-native" />
+            <span class="toggle-track rounded-full h-5 w-9"
+              style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+              <span class="toggle-thumb rounded-full size-4 shadow-sm"
+                style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+            </span>
+            <span class="toggle-label font-switzer font-medium text-xxs" style="color:var(--color-fg-secondary)">SM toggle</span>
+          </label>
+
+          <label class="inline-flex items-center gap-3 cursor-pointer toggle-wrap" data-size="md">
+            <input type="checkbox" class="sr-only toggle-native" />
+            <span class="toggle-track rounded-full h-6 w-11"
+              style="position:relative;transition:background 200ms ease-in-out,box-shadow 200ms ease-in-out;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)">
+              <span class="toggle-thumb rounded-full size-5 shadow-sm"
+                style="position:absolute;top:2px;left:2px;transition:transform 200ms ease-in-out;transform:translateX(0px);background:rgba(255,255,255,0.30)"></span>
+            </span>
+            <span class="toggle-label font-switzer font-medium text-xs" style="color:var(--color-fg-secondary)">MD toggle</span>
+          </label>
+
+        </div>
+      </div>
+
+    </section>
+
+    <script>
+      // ── Toggle interactive logic ──
+      // Thumb slides via translateX — SM travel=16px, MD travel=20px
+      // Track colors via inline style (Tailwind CDN can't interpolate opacity on CSS vars)
+      const TOGGLE_COLORS = {
+        offTrackBg:      '',
+        offTrackShadow:  'inset 0 0 0 1px rgba(255,255,255,0.30)',
+        offThumb:        'rgba(255,255,255,0.30)',
+        onTrackBg:       '#ffce4fe5',
+        onThumb:         '#eae8e1',
+        hoverOffTrackBg: 'rgba(255,255,255,0.10)',
+        hoverOnTrackBg:  '#ffce4fb2',
+        hoverOnThumb:    'rgba(255,255,255,0.70)',
+        labelOff:        'var(--color-fg-secondary)',
+        labelOn:         'var(--color-fg-white)',
+      };
+
+      // translateX travel per size: sm=16px (36-16-2-2), md=20px (44-20-2-2)
+      const TOGGLE_TRAVEL = { sm: { off: 0, on: 16 }, md: { off: 0, on: 20 } };
+
+      document.querySelectorAll('.toggle-wrap').forEach(wrap => {
+        const input   = wrap.querySelector('.toggle-native');
+        const track   = wrap.querySelector('.toggle-track');
+        const thumb   = wrap.querySelector('.toggle-thumb');
+        const labelEl = wrap.querySelector('.toggle-label');
+        const size    = wrap.dataset.size || 'sm';
+        const travel  = TOGGLE_TRAVEL[size];
+
+        function applyState(hovered) {
+          const on = input.checked;
+          if (on) {
+            track.style.background = hovered ? TOGGLE_COLORS.hoverOnTrackBg : TOGGLE_COLORS.onTrackBg;
+            track.style.boxShadow = '';
+            thumb.style.transform = 'translateX(' + travel.on + 'px)';
+            thumb.style.background = hovered ? TOGGLE_COLORS.hoverOnThumb : TOGGLE_COLORS.onThumb;
+          } else {
+            track.style.background = hovered ? TOGGLE_COLORS.hoverOffTrackBg : TOGGLE_COLORS.offTrackBg;
+            track.style.boxShadow = TOGGLE_COLORS.offTrackShadow;
+            thumb.style.transform = 'translateX(' + travel.off + 'px)';
+            thumb.style.background = TOGGLE_COLORS.offThumb;
+          }
+          if (labelEl) {
+            labelEl.style.color = on ? TOGGLE_COLORS.labelOn : TOGGLE_COLORS.labelOff;
+          }
+        }
+
+        track.addEventListener('mouseenter', () => applyState(true));
+        track.addEventListener('mouseleave', () => applyState(false));
+        input.addEventListener('change', () => applyState(false));
+
+        // Init
+        applyState(false);
+      });
+    </script>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- CHECKBOX                                   -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Checkbox</h2>
+
+      <!-- Base states — MD -->
+      <div class="mb-10">
+        <div class="section-label">States — MD (16px)</div>
+        <div class="flex flex-wrap items-center gap-6">
+
+          <!-- Unchecked Default -->
+          <span class="relative shrink-0 size-4 rounded-[4px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+
+          <!-- Checked Default -->
+          <span class="relative shrink-0 size-4 rounded-[4px]" style="background:#ffce4f">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+          <!-- Indeterminate Default -->
+          <span class="relative shrink-0 size-4 rounded-[4px]" style="background:#ffce4f">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[20%]"><path d="M1.5 5H8.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+
+          <!-- Unchecked Hover -->
+          <span class="relative shrink-0 size-4 rounded-[4px]" style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+
+          <!-- Checked Hover -->
+          <span class="relative shrink-0 size-4 rounded-[4px]" style="background:#ffce4f;opacity:0.85">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+          <!-- Unchecked Disabled -->
+          <span class="relative shrink-0 size-4 rounded-[4px] opacity-50" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+
+          <!-- Checked Disabled -->
+          <span class="relative shrink-0 size-4 rounded-[4px] opacity-50" style="background:#ffce4f">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="mb-10">
+        <div class="section-label">Sizes — Unchecked / Checked</div>
+        <div class="flex flex-wrap items-center gap-6">
+
+          <!-- XS 8px -->
+          <span class="relative shrink-0 size-2 rounded-[2px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-2 rounded-[2px]" style="background:#ffce4f">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+          <!-- SM 12px -->
+          <span class="relative shrink-0 size-3 rounded-[3px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-3 rounded-[3px]" style="background:#ffce4f">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+          <!-- MD 16px -->
+          <span class="relative shrink-0 size-4 rounded-[4px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-4 rounded-[4px]" style="background:#ffce4f">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+          <!-- LG 20px -->
+          <span class="relative shrink-0 size-5 rounded-[4px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-5 rounded-[4px]" style="background:#ffce4f">
+            <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+
+        </div>
+      </div>
+
+      <!-- With Label — Interactive -->
+      <div class="mb-2">
+        <div class="section-label">With Label — Interactive</div>
+        <div class="flex flex-wrap items-center gap-8">
+
+          <!-- SM -->
+          <label class="inline-flex items-center gap-1.5 cursor-pointer checkbox-wrap" data-size="sm">
+            <input type="checkbox" class="sr-only checkbox-native" />
+            <span class="checkbox-box relative shrink-0 size-3 rounded-[3px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+              <svg class="checkbox-check absolute inset-0 w-full h-full p-[15%] hidden" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="checkbox-label font-switzer font-medium text-xxs" style="color:var(--color-fg-secondary)">Remember me</span>
+          </label>
+
+          <!-- MD -->
+          <label class="inline-flex items-center gap-2 cursor-pointer checkbox-wrap" data-size="md">
+            <input type="checkbox" class="sr-only checkbox-native" />
+            <span class="checkbox-box relative shrink-0 size-4 rounded-[4px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+              <svg class="checkbox-check absolute inset-0 w-full h-full p-[15%] hidden" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="checkbox-label font-switzer font-medium text-xs" style="color:var(--color-fg-secondary)">Remember me</span>
+          </label>
+
+          <!-- LG -->
+          <label class="inline-flex items-center gap-2 cursor-pointer checkbox-wrap" data-size="lg">
+            <input type="checkbox" class="sr-only checkbox-native" />
+            <span class="checkbox-box relative shrink-0 size-5 rounded-[4px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+              <svg class="checkbox-check absolute inset-0 w-full h-full p-[15%] hidden" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="checkbox-label font-switzer font-medium text-sm" style="color:var(--color-fg-secondary)">Remember me</span>
+          </label>
+
+        </div>
+      </div>
+
+      <script>
+        document.querySelectorAll('.checkbox-wrap').forEach(wrap => {
+          const input  = wrap.querySelector('.checkbox-native');
+          const box    = wrap.querySelector('.checkbox-box');
+          const check  = wrap.querySelector('.checkbox-check');
+          const labelEl = wrap.querySelector('.checkbox-label');
+
+          function applyState(hovered) {
+            if (input.checked) {
+              box.style.background  = '#ffce4f';
+              box.style.boxShadow   = '';
+              check.classList.remove('hidden');
+              if (labelEl) labelEl.style.color = 'var(--color-fg-white)';
+            } else {
+              box.style.background  = hovered ? 'rgba(255,255,255,0.10)' : '';
+              box.style.boxShadow   = 'inset 0 0 0 1px rgba(255,255,255,0.20)';
+              check.classList.add('hidden');
+              if (labelEl) labelEl.style.color = 'var(--color-fg-secondary)';
+            }
+          }
+
+          box.addEventListener('mouseenter', () => applyState(true));
+          box.addEventListener('mouseleave', () => applyState(false));
+          input.addEventListener('change',   () => applyState(false));
+          applyState(false);
+        });
+      </script>
+
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- RADIO                                      -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Radio</h2>
+
+      <!-- Base states — MD -->
+      <div class="mb-10">
+        <div class="section-label">States — MD (16px)</div>
+        <div class="flex flex-wrap items-center gap-6">
+
+          <!-- Unchecked Default -->
+          <span class="relative shrink-0 size-4 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+
+          <!-- Checked Default -->
+          <span class="relative shrink-0 size-4 rounded-full" style="background:#ffce4f">
+            <span class="absolute rounded-full" style="inset:31.25%;background:#2f2f2f"></span>
+          </span>
+
+          <!-- Unchecked Hover -->
+          <span class="relative shrink-0 size-4 rounded-full" style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+
+          <!-- Checked Hover -->
+          <span class="relative shrink-0 size-4 rounded-full" style="background:#ffce4f;opacity:0.85">
+            <span class="absolute rounded-full" style="inset:31.25%;background:#2f2f2f"></span>
+          </span>
+
+          <!-- Unchecked Disabled -->
+          <span class="relative shrink-0 size-4 rounded-full opacity-50" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+
+          <!-- Checked Disabled -->
+          <span class="relative shrink-0 size-4 rounded-full opacity-50" style="background:#ffce4f">
+            <span class="absolute rounded-full" style="inset:31.25%;background:#2f2f2f"></span>
+          </span>
+
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="mb-10">
+        <div class="section-label">Sizes — Unchecked / Checked</div>
+        <div class="flex flex-wrap items-center gap-6">
+
+          <!-- XS 8px -->
+          <span class="relative shrink-0 size-2 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-2 rounded-full" style="background:#ffce4f">
+            <span class="absolute rounded-full" style="inset:31.25%;background:#2f2f2f"></span>
+          </span>
+
+          <!-- SM 12px -->
+          <span class="relative shrink-0 size-3 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-3 rounded-full" style="background:#ffce4f">
+            <span class="absolute rounded-full" style="inset:31.25%;background:#2f2f2f"></span>
+          </span>
+
+          <!-- MD 16px -->
+          <span class="relative shrink-0 size-4 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-4 rounded-full" style="background:#ffce4f">
+            <span class="absolute rounded-full" style="inset:31.25%;background:#2f2f2f"></span>
+          </span>
+
+          <!-- LG 20px -->
+          <span class="relative shrink-0 size-5 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+          <span class="relative shrink-0 size-5 rounded-full" style="background:#ffce4f">
+            <span class="absolute rounded-full" style="inset:31.25%;background:#2f2f2f"></span>
+          </span>
+
+        </div>
+      </div>
+
+      <!-- With Label — Interactive (radio group) -->
+      <div class="mb-2">
+        <div class="section-label">With Label — Interactive</div>
+        <div class="flex flex-wrap items-center gap-8">
+
+          <label class="inline-flex items-center gap-2 cursor-pointer radio-wrap">
+            <input type="radio" name="radio-demo" class="sr-only radio-native" />
+            <span class="radio-circle relative shrink-0 size-4 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+              <span class="radio-dot absolute rounded-full hidden" style="inset:31.25%;background:#2f2f2f"></span>
+            </span>
+            <span class="radio-label font-switzer font-medium text-xs" style="color:var(--color-fg-secondary)">Option A</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer radio-wrap">
+            <input type="radio" name="radio-demo" class="sr-only radio-native" />
+            <span class="radio-circle relative shrink-0 size-4 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+              <span class="radio-dot absolute rounded-full hidden" style="inset:31.25%;background:#2f2f2f"></span>
+            </span>
+            <span class="radio-label font-switzer font-medium text-xs" style="color:var(--color-fg-secondary)">Option B</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer radio-wrap">
+            <input type="radio" name="radio-demo" class="sr-only radio-native" />
+            <span class="radio-circle relative shrink-0 size-4 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+              <span class="radio-dot absolute rounded-full hidden" style="inset:31.25%;background:#2f2f2f"></span>
+            </span>
+            <span class="radio-label font-switzer font-medium text-xs" style="color:var(--color-fg-secondary)">Option C</span>
+          </label>
+
+        </div>
+      </div>
+
+      <script>
+        (function() {
+          function applyRadioState(wrap, hovered) {
+            const input   = wrap.querySelector('.radio-native');
+            const circle  = wrap.querySelector('.radio-circle');
+            const dot     = wrap.querySelector('.radio-dot');
+            const labelEl = wrap.querySelector('.radio-label');
+            if (input.checked) {
+              circle.style.background = '#ffce4f';
+              circle.style.boxShadow  = '';
+              dot.classList.remove('hidden');
+              if (labelEl) labelEl.style.color = 'var(--color-fg-white)';
+            } else {
+              circle.style.background = hovered ? 'rgba(255,255,255,0.10)' : '';
+              circle.style.boxShadow  = 'inset 0 0 0 1px rgba(255,255,255,0.20)';
+              dot.classList.add('hidden');
+              if (labelEl) labelEl.style.color = 'var(--color-fg-secondary)';
+            }
+          }
+
+          document.querySelectorAll('.radio-wrap').forEach(wrap => {
+            const input  = wrap.querySelector('.radio-native');
+            const circle = wrap.querySelector('.radio-circle');
+
+            circle.addEventListener('mouseenter', () => applyRadioState(wrap, true));
+            circle.addEventListener('mouseleave', () => applyRadioState(wrap, false));
+
+            input.addEventListener('change', () => {
+              // Re-sync all radios in the same name group
+              const name = input.name;
+              document.querySelectorAll(`.radio-wrap input[name="${name}"]`).forEach(inp => {
+                applyRadioState(inp.closest('.radio-wrap'), false);
+              });
+            });
+
+            applyRadioState(wrap, false);
+          });
+        })();
+      </script>
+
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- DROPDOWN                                   -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Dropdown</h2>
+
+      <!-- Static states -->
+      <div class="mb-10">
+        <div class="section-label">States — MD (32px)</div>
+        <div class="flex flex-wrap items-start gap-6">
+
+          <!-- Default -->
+          <div class="flex flex-col gap-1">
+            <span class="section-label" style="font-size:10px;margin-bottom:4px">Default</span>
+            <button type="button" class="dd-trigger flex items-center gap-2 rounded-[6px] font-switzer font-medium h-8 pl-3 pr-1.5 w-56 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="flex-1 min-w-0 truncate text-left text-xs leading-[18px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-5">
+                <svg viewBox="0 0 16 16" fill="none" class="w-full h-full"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Hover / Open -->
+          <div class="flex flex-col gap-1">
+            <span class="section-label" style="font-size:10px;margin-bottom:4px">Hover / Open</span>
+            <button type="button" class="dd-trigger flex items-center gap-2 rounded-[6px] font-switzer font-medium h-8 pl-3 pr-1.5 w-56 cursor-pointer"
+              style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="flex-1 min-w-0 truncate text-left text-xs leading-[18px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-5">
+                <svg viewBox="0 0 16 16" fill="none" class="w-full h-full" style="transform:rotate(180deg)"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- With selected value -->
+          <div class="flex flex-col gap-1">
+            <span class="section-label" style="font-size:10px;margin-bottom:4px">Selected value</span>
+            <button type="button" class="dd-trigger flex items-center gap-2 rounded-[6px] font-switzer font-medium h-8 pl-3 pr-1.5 w-56 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="flex-1 min-w-0 truncate text-left text-xs leading-[18px]" style="color:white">Option A</span>
+              <span class="shrink-0 flex items-center justify-center size-5">
+                <svg viewBox="0 0 16 16" fill="none" class="w-full h-full"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="mb-10">
+        <div class="section-label">Sizes</div>
+        <div class="flex flex-wrap items-start gap-6">
+
+          <!-- SM 24px -->
+          <div class="flex flex-col gap-1">
+            <span class="section-label" style="font-size:10px;margin-bottom:4px">SM — 24px</span>
+            <button type="button" class="flex items-center gap-1.5 rounded-[6px] font-switzer font-medium h-6 pl-2 pr-1 w-48 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="flex-1 min-w-0 truncate text-left text-xxs leading-[18px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-4">
+                <svg viewBox="0 0 16 16" fill="none" class="w-full h-full"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- MD 32px -->
+          <div class="flex flex-col gap-1">
+            <span class="section-label" style="font-size:10px;margin-bottom:4px">MD — 32px</span>
+            <button type="button" class="flex items-center gap-2 rounded-[6px] font-switzer font-medium h-8 pl-3 pr-1.5 w-48 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="flex-1 min-w-0 truncate text-left text-xs leading-[18px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-5">
+                <svg viewBox="0 0 16 16" fill="none" class="w-full h-full"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- LG 40px -->
+          <div class="flex flex-col gap-1">
+            <span class="section-label" style="font-size:10px;margin-bottom:4px">LG — 40px</span>
+            <button type="button" class="flex items-center gap-2 rounded-[6px] font-switzer font-medium h-10 pl-3 pr-1.5 w-48 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="flex-1 min-w-0 truncate text-left text-sm leading-[22px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-5">
+                <svg viewBox="0 0 16 16" fill="none" class="w-full h-full"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Dropdown menu static — type=default -->
+      <div class="mb-10">
+        <div class="section-label">Menu items — type=default, MD</div>
+        <div class="flex flex-wrap items-start gap-6">
+
+          <!-- Plain items (no icon) -->
+          <div>
+            <span class="section-label block mb-2" style="font-size:10px">Plain</span>
+            <div class="flex flex-col gap-0.5 rounded-[8px] border p-1 w-64"
+              style="background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30)">
+              <!-- Default -->
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left">
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option A</span>
+              </button>
+              <!-- Hover -->
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left"
+                style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option B (hover)</span>
+              </button>
+              <!-- Selected + checkmark -->
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left"
+                style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                <span class="flex-1 min-w-0 truncate" style="color:white">Option C (selected)</span>
+                <svg viewBox="0 0 12 12" fill="none" class="shrink-0 size-3"><path d="M2 6L4.5 8.5L10 3" stroke="#ffce4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- With token (TokenWrapper) -->
+          <div>
+            <span class="section-label block mb-2" style="font-size:10px">With token</span>
+            <div class="flex flex-col gap-0.5 rounded-[8px] border p-1 w-64"
+              style="background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30)">
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left">
+                <!-- TokenWrapper -->
+                <span class="shrink-0 flex items-center justify-center rounded-[4px] p-[2px]" style="background:rgba(21,20,20,0.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+                  <span class="size-6 flex items-center justify-center rounded-[2px]" style="background:rgba(255,206,79,0.2)">
+                    <svg viewBox="0 0 24 24" fill="none" class="size-4"><circle cx="12" cy="12" r="6" fill="#ffce4f" opacity="0.8"/></svg>
+                  </span>
+                </span>
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">BNB</span>
+              </button>
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left"
+                style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                <span class="shrink-0 flex items-center justify-center rounded-[4px] p-[2px]" style="background:rgba(21,20,20,0.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+                  <span class="size-6 flex items-center justify-center rounded-[2px]" style="background:rgba(100,180,255,0.2)">
+                    <svg viewBox="0 0 24 24" fill="none" class="size-4"><circle cx="12" cy="12" r="6" fill="#4f9fff" opacity="0.8"/></svg>
+                  </span>
+                </span>
+                <span class="flex-1 min-w-0 truncate" style="color:white">ETH (selected)</span>
+                <svg viewBox="0 0 12 12" fill="none" class="shrink-0 size-3"><path d="M2 6L4.5 8.5L10 3" stroke="#ffce4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- With radio indicator -->
+          <div>
+            <span class="section-label block mb-2" style="font-size:10px">selectionType=radio</span>
+            <div class="flex flex-col gap-0.5 rounded-[8px] border p-1 w-56"
+              style="background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30)">
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left">
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option A</span>
+                <!-- Radio unchecked -->
+                <span class="shrink-0 size-3 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+              </button>
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left"
+                style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                <span class="flex-1 min-w-0 truncate" style="color:white">Option B (selected)</span>
+                <!-- Radio checked -->
+                <span class="shrink-0 size-3 rounded-full flex items-center justify-center" style="background:#ffce4f">
+                  <span style="width:37.5%;height:37.5%;background:#2f2f2f;border-radius:50%;display:block"></span>
+                </span>
+              </button>
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left">
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option C</span>
+                <span class="shrink-0 size-3 rounded-full" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- With checkbox indicator -->
+          <div>
+            <span class="section-label block mb-2" style="font-size:10px">selectionType=checkbox</span>
+            <div class="flex flex-col gap-0.5 rounded-[8px] border p-1 w-56"
+              style="background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30)">
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left">
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option A</span>
+                <span class="shrink-0 relative size-3 rounded-[3px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+              </button>
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left"
+                style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                <span class="flex-1 min-w-0 truncate" style="color:white">Option B (selected)</span>
+                <span class="shrink-0 relative size-3 rounded-[3px] flex items-center justify-center" style="background:#ffce4f">
+                  <svg viewBox="0 0 10 10" fill="none" class="absolute inset-0 w-full h-full p-[15%]"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left">
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option C</span>
+                <span class="shrink-0 relative size-3 rounded-[3px]" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)"></span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Dropdown menu static — type=wallet -->
+      <div class="mb-10">
+        <div class="section-label">Menu items — type=wallet, MD</div>
+        <div class="flex flex-wrap items-start gap-6">
+
+          <div>
+            <div class="flex flex-col gap-0.5 rounded-[8px] border p-1 w-80"
+              style="background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30)">
+
+              <!-- Default wallet item -->
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left">
+                <!-- WalletBadge -->
+                <span class="shrink-0 flex items-center gap-1 rounded-[4px] h-5 px-1.5" style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                  <svg viewBox="0 0 12 12" fill="none" class="size-3"><rect x="1" y="3" width="10" height="7" rx="1.5" stroke="white" stroke-opacity="0.7" stroke-width="1.2"/><path d="M1 5.5h10" stroke="white" stroke-opacity="0.7" stroke-width="1.2"/><circle cx="8.5" cy="8" r="0.75" fill="white" fill-opacity="0.7"/></svg>
+                  <span class="text-xxs leading-none font-semibold" style="color:rgba(255,255,255,0.70)">1</span>
+                </span>
+                <!-- Label -->
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">My Wallet</span>
+                <!-- Address -->
+                <span class="shrink-0 flex items-center gap-1" style="width:48px">
+                  <span class="truncate text-xxs font-semibold uppercase tracking-wide" style="color:#a6a6a6">..cZ27</span>
+                  <svg viewBox="0 0 12 12" fill="none" class="shrink-0 size-3" style="color:#a6a6a6"><rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M2 8V2h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <!-- Balance -->
+                <span class="shrink-0 flex items-center gap-1 justify-end" style="width:64px">
+                  <span class="text-xxs font-medium" style="color:white">321.4</span>
+                  <span class="shrink-0 flex items-center justify-center rounded-[4px] p-[2px]" style="background:rgba(21,20,20,0.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+                    <span class="size-4 flex items-center justify-center">
+                      <svg viewBox="0 0 16 16" fill="none" class="size-3"><circle cx="8" cy="8" r="5" fill="#ffce4f" opacity="0.8"/></svg>
+                    </span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Hover wallet item -->
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left"
+                style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                <span class="shrink-0 flex items-center gap-1 rounded-[4px] h-5 px-1.5" style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                  <svg viewBox="0 0 12 12" fill="none" class="size-3"><rect x="1" y="3" width="10" height="7" rx="1.5" stroke="white" stroke-opacity="0.7" stroke-width="1.2"/><path d="M1 5.5h10" stroke="white" stroke-opacity="0.7" stroke-width="1.2"/><circle cx="8.5" cy="8" r="0.75" fill="white" fill-opacity="0.7"/></svg>
+                  <span class="text-xxs leading-none font-semibold" style="color:rgba(255,255,255,0.70)">56</span>
+                </span>
+                <span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Cold Wallet (hover)</span>
+                <span class="shrink-0 flex items-center gap-1" style="width:48px">
+                  <span class="truncate text-xxs font-semibold uppercase tracking-wide" style="color:#a6a6a6">..aB99</span>
+                  <svg viewBox="0 0 12 12" fill="none" class="shrink-0 size-3" style="color:#a6a6a6"><rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M2 8V2h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="shrink-0 flex items-center gap-1 justify-end" style="width:64px">
+                  <span class="text-xxs font-medium" style="color:white">0.05</span>
+                  <span class="shrink-0 flex items-center justify-center rounded-[4px] p-[2px]" style="background:rgba(21,20,20,0.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+                    <span class="size-4 flex items-center justify-center">
+                      <svg viewBox="0 0 16 16" fill="none" class="size-3"><circle cx="8" cy="8" r="5" fill="#4f9fff" opacity="0.8"/></svg>
+                    </span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Selected wallet item -->
+              <button type="button" class="flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left"
+                style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                <span class="shrink-0 flex items-center gap-1 rounded-[4px] h-5 px-1.5" style="background:rgba(255,255,255,0.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)">
+                  <svg viewBox="0 0 12 12" fill="none" class="size-3"><rect x="1" y="3" width="10" height="7" rx="1.5" stroke="white" stroke-opacity="0.7" stroke-width="1.2"/><path d="M1 5.5h10" stroke="white" stroke-opacity="0.7" stroke-width="1.2"/><circle cx="8.5" cy="8" r="0.75" fill="white" fill-opacity="0.7"/></svg>
+                  <span class="text-xxs leading-none font-semibold" style="color:rgba(255,255,255,0.70)">1</span>
+                </span>
+                <span class="flex-1 min-w-0 truncate" style="color:white">Hot Wallet (selected)</span>
+                <span class="shrink-0 flex items-center gap-1" style="width:48px">
+                  <span class="truncate text-xxs font-semibold uppercase tracking-wide" style="color:#a6a6a6">..fF12</span>
+                  <svg viewBox="0 0 12 12" fill="none" class="shrink-0 size-3" style="color:#a6a6a6"><rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M2 8V2h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="shrink-0 flex items-center gap-1 justify-end" style="width:64px">
+                  <span class="text-xxs font-medium" style="color:white">1,205.8</span>
+                  <span class="shrink-0 flex items-center justify-center rounded-[4px] p-[2px]" style="background:rgba(21,20,20,0.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20)">
+                    <span class="size-4 flex items-center justify-center">
+                      <svg viewBox="0 0 16 16" fill="none" class="size-3"><circle cx="8" cy="8" r="5" fill="#ffce4f" opacity="0.8"/></svg>
+                    </span>
+                  </span>
+                </span>
+                <!-- Checkmark -->
+                <svg viewBox="0 0 12 12" fill="none" class="shrink-0 size-3"><path d="M2 6L4.5 8.5L10 3" stroke="#ffce4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Interactive -->
+      <div class="mb-2">
+        <div class="section-label">Interactive</div>
+        <div class="flex flex-wrap items-start gap-8" style="padding-bottom:220px">
+
+          <!-- SM -->
+          <div class="relative dd-wrap" data-size="sm">
+            <span class="section-label block mb-1" style="font-size:10px">SM</span>
+            <button type="button" class="dd-btn flex items-center gap-1.5 rounded-[6px] font-switzer font-medium h-6 pl-2 pr-1 w-44 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="dd-label flex-1 min-w-0 truncate text-left text-xxs leading-[18px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-4">
+                <svg class="dd-chevron w-full h-full transition-transform duration-200" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="dd-menu hidden absolute left-0 right-0 z-50 flex-col gap-0.5 rounded-[8px] border p-1 mt-1"
+              style="top:calc(100% + 4px);background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18)">
+              <button type="button" class="dd-item flex w-full items-center gap-1.5 rounded-[6px] h-6 pl-1.5 pr-2 font-switzer font-medium text-xxs leading-[18px] cursor-pointer text-left" data-value="a"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option A</span></button>
+              <button type="button" class="dd-item flex w-full items-center gap-1.5 rounded-[6px] h-6 pl-1.5 pr-2 font-switzer font-medium text-xxs leading-[18px] cursor-pointer text-left" data-value="b"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option B</span></button>
+              <button type="button" class="dd-item flex w-full items-center gap-1.5 rounded-[6px] h-6 pl-1.5 pr-2 font-switzer font-medium text-xxs leading-[18px] cursor-pointer text-left" data-value="c"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option C</span></button>
+            </div>
+          </div>
+
+          <!-- MD -->
+          <div class="relative dd-wrap" data-size="md">
+            <span class="section-label block mb-1" style="font-size:10px">MD</span>
+            <button type="button" class="dd-btn flex items-center gap-2 rounded-[6px] font-switzer font-medium h-8 pl-3 pr-1.5 w-56 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="dd-label flex-1 min-w-0 truncate text-left text-xs leading-[18px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-5">
+                <svg class="dd-chevron w-full h-full transition-transform duration-200" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="dd-menu hidden absolute left-0 right-0 z-50 flex-col gap-0.5 rounded-[8px] border p-1"
+              style="top:calc(100% + 4px);background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18)">
+              <button type="button" class="dd-item flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left" data-value="a"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option A</span></button>
+              <button type="button" class="dd-item flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left" data-value="b"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option B</span></button>
+              <button type="button" class="dd-item flex w-full items-center gap-2 rounded-[6px] h-8 pl-1.5 pr-2 font-switzer font-medium text-xs leading-[18px] cursor-pointer text-left" data-value="c"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option C</span></button>
+            </div>
+          </div>
+
+          <!-- LG -->
+          <div class="relative dd-wrap" data-size="lg">
+            <span class="section-label block mb-1" style="font-size:10px">LG</span>
+            <button type="button" class="dd-btn flex items-center gap-2 rounded-[6px] font-switzer font-medium h-10 pl-3 pr-1.5 w-64 cursor-pointer"
+              style="box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15)">
+              <span class="dd-label flex-1 min-w-0 truncate text-left text-sm leading-[22px]" style="color:rgba(255,255,255,0.50)">Dropdown</span>
+              <span class="shrink-0 flex items-center justify-center size-5">
+                <svg class="dd-chevron w-full h-full transition-transform duration-200" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="white" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div class="dd-menu hidden absolute left-0 right-0 z-50 flex-col gap-0.5 rounded-[8px] border p-1"
+              style="top:calc(100% + 4px);background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#474747;box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18)">
+              <button type="button" class="dd-item flex w-full items-center gap-2 rounded-[6px] h-10 pl-2 pr-2.5 font-switzer font-medium text-sm leading-[22px] cursor-pointer text-left" data-value="a"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option A</span></button>
+              <button type="button" class="dd-item flex w-full items-center gap-2 rounded-[6px] h-10 pl-2 pr-2.5 font-switzer font-medium text-sm leading-[22px] cursor-pointer text-left" data-value="b"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option B</span></button>
+              <button type="button" class="dd-item flex w-full items-center gap-2 rounded-[6px] h-10 pl-2 pr-2.5 font-switzer font-medium text-sm leading-[22px] cursor-pointer text-left" data-value="c"><span class="flex-1 min-w-0 truncate" style="color:rgba(255,255,255,0.70)">Option C</span></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <script>
+        (function() {
+          const CHECK_SVG = '<svg viewBox="0 0 12 12" fill="none" class="shrink-0 ml-auto" style="width:12px;height:12px;flex-shrink:0"><path d="M2 6L4.5 8.5L10 3" stroke="#ffce4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+          document.querySelectorAll('.dd-wrap').forEach(wrap => {
+            const btn     = wrap.querySelector('.dd-btn');
+            const menu    = wrap.querySelector('.dd-menu');
+            const chevron = wrap.querySelector('.dd-chevron');
+            const label   = wrap.querySelector('.dd-label');
+            let selected  = null;
+
+            function openMenu() {
+              menu.classList.remove('hidden');
+              menu.style.display = 'flex';
+              // trigger → hover/open style
+              btn.style.background  = 'rgba(255,255,255,0.10)';
+              btn.style.boxShadow   = 'inset 0 0 0 1px rgba(255,255,255,0.15)';
+              chevron.style.transform = 'rotate(180deg)';
+            }
+
+            function closeMenu() {
+              menu.classList.add('hidden');
+              menu.style.display = '';
+              // trigger → default style
+              btn.style.background = '';
+              btn.style.boxShadow  = 'inset 0 0 0 1px rgba(255,255,255,0.15)';
+              chevron.style.transform = '';
+            }
+
+            function isOpen() {
+              return !menu.classList.contains('hidden');
+            }
+
+            // Toggle on btn click
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              isOpen() ? closeMenu() : openMenu();
+            });
+
+            // Hover style on trigger (when closed)
+            btn.addEventListener('mouseenter', () => {
+              if (!isOpen()) {
+                btn.style.background = 'rgba(255,255,255,0.10)';
+              }
+            });
+            btn.addEventListener('mouseleave', () => {
+              if (!isOpen()) {
+                btn.style.background = '';
+              }
+            });
+
+            // Item hover
+            menu.querySelectorAll('.dd-item').forEach(item => {
+              item.addEventListener('mouseenter', () => {
+                if (item.dataset.value !== selected) {
+                  item.style.background = 'rgba(255,255,255,0.10)';
+                  item.style.boxShadow  = 'inset 0 0 0 1px rgba(255,255,255,0.10)';
+                }
+              });
+              item.addEventListener('mouseleave', () => {
+                if (item.dataset.value !== selected) {
+                  item.style.background = '';
+                  item.style.boxShadow  = '';
+                }
+              });
+
+              // Select
+              item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const val = item.dataset.value;
+                const text = item.querySelector('span').textContent;
+
+                // Deselect old
+                menu.querySelectorAll('.dd-item').forEach(i => {
+                  i.style.background = '';
+                  i.style.boxShadow  = '';
+                  i.querySelector('span').style.color = 'rgba(255,255,255,0.70)';
+                  const oldCheck = i.querySelector('svg.dd-check');
+                  if (oldCheck) oldCheck.remove();
+                });
+
+                // Select new
+                selected = val;
+                item.style.background = 'rgba(255,255,255,0.10)';
+                item.style.boxShadow  = 'inset 0 0 0 1px rgba(255,255,255,0.10)';
+                item.querySelector('span').style.color = 'white';
+                item.insertAdjacentHTML('beforeend', CHECK_SVG.replace('class="', 'class="dd-check '));
+
+                // Update trigger label
+                label.textContent = text;
+                label.style.color = 'white';
+
+                closeMenu();
+              });
+            });
+
+            // Close on outside click
+            document.addEventListener('click', (e) => {
+              if (!wrap.contains(e.target)) closeMenu();
+            });
+          });
+        })();
+      </script>
+
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- INPUT                                      -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Input</h2>
+
+      <!-- States -->
+      <div class="mb-10">
+        <div class="section-label">States — MD</div>
+        <div class="flex flex-col gap-3 max-w-xs">
+
+          <!-- Default (empty, no label) -->
+          <div class="input-wrap relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input transition-colors hover:border-border-input-hover">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white placeholder:text-alpha-50" placeholder="Placeholder" />
+          </div>
+
+          <!-- Filled (with floating label) -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border-b border-l border-r border-border-input" style="border-top:none">
+            <!-- floating header -->
+            <div class="pointer-events-none absolute left-[-1px] right-[-1px] flex items-end" style="top:-6px" aria-hidden="true">
+              <div class="h-[6px] w-2 shrink-0 rounded-tl-sm border-t border-l border-border-input"></div>
+              <div class="shrink-0 flex items-center px-0.5">
+                <span class="font-switzer font-normal text-tiny text-alpha-50 whitespace-nowrap">Placeholder</span>
+              </div>
+              <div class="flex-1 h-[6px] min-w-0 rounded-tr-sm border-t border-r border-border-input"></div>
+            </div>
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white" value="Value" readonly />
+          </div>
+
+          <!-- Focused (hover border) -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input-hover">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white" placeholder="Placeholder" />
+          </div>
+
+          <!-- Error filled -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border-b border-l border-r border-error-border" style="border-top:none">
+            <div class="pointer-events-none absolute left-[-1px] right-[-1px] flex items-end" style="top:-6px" aria-hidden="true">
+              <div class="h-[6px] w-2 shrink-0 rounded-tl-sm border-t border-l border-error-border"></div>
+              <div class="shrink-0 flex items-center px-0.5">
+                <span class="font-switzer font-normal text-tiny text-error-border whitespace-nowrap">Placeholder</span>
+              </div>
+              <div class="flex-1 h-[6px] min-w-0 rounded-tr-sm border-t border-r border-error-border"></div>
+            </div>
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-error" value="Value" readonly />
+          </div>
+
+          <!-- Error placeholder -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-error-border">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-alpha-50" placeholder="Placeholder" />
+          </div>
+
+          <!-- Disabled -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input opacity-50 pointer-events-none">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-alpha-50" placeholder="Placeholder" disabled />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="mb-10">
+        <div class="section-label">Sizes</div>
+        <div class="flex flex-col gap-3 max-w-xs">
+          <!-- SM -->
+          <div class="relative flex items-center h-6 gap-1.5 pl-2 pr-0.5 rounded-sm border border-border-input hover:border-border-input-hover transition-colors">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white placeholder:text-alpha-50" placeholder="SM — Placeholder" />
+          </div>
+          <!-- MD -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input hover:border-border-input-hover transition-colors">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white placeholder:text-alpha-50" placeholder="MD — Placeholder" />
+          </div>
+          <!-- LG -->
+          <div class="relative flex items-center h-10 gap-1.5 pl-3 pr-2 rounded-sm border border-border-input hover:border-border-input-hover transition-colors">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xs text-fg-white placeholder:text-alpha-50" placeholder="LG — Placeholder" />
+          </div>
+        </div>
+      </div>
+
+      <!-- With adornments -->
+      <div class="mb-10">
+        <div class="section-label">With Adornments — MD</div>
+        <div class="flex flex-col gap-3 max-w-xs">
+
+          <!-- Leading icon -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input hover:border-border-input-hover transition-colors">
+            <span class="shrink-0 size-4 inline-flex items-center justify-center text-alpha-50 text-xs">⚡</span>
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white placeholder:text-alpha-50" placeholder="Leading icon" />
+          </div>
+
+          <!-- Trailing label -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input hover:border-border-input-hover transition-colors">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white placeholder:text-alpha-50" placeholder="Trailing badge" />
+            <span class="inline-flex items-center rounded-full border border-brand bg-brand/10 px-1.5 py-0.5 shrink-0">
+              <span class="font-switzer font-medium text-tiny text-brand">Max</span>
+            </span>
+          </div>
+
+          <!-- Trailing token value -->
+          <div class="relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input hover:border-border-input-hover transition-colors">
+            <input class="flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white placeholder:text-alpha-50" value="3.23" readonly />
+            <span class="inline-flex items-center gap-[3px] shrink-0">
+              <span class="inline-flex items-center justify-center rounded-xs border border-alpha-20 p-px shrink-0 bg-alpha-dark-50">
+                <img src="https://www.figma.com/api/mcp/asset/ffe8281c-18f2-4106-b0cf-18a4c334d238" class="size-[20px] rounded-xxs object-cover" alt="" />
+              </span>
+              <span class="text-xxs text-alpha-50 font-switzer uppercase tracking-tight">SOL</span>
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Interactive floating label demo -->
+      <div class="mb-2">
+        <div class="section-label">Floating Label — Interactive</div>
+        <div class="flex flex-col gap-4 max-w-xs">
+          <div id="float-sm" class="floating-input relative flex items-center h-6 gap-1.5 pl-2 pr-0.5 rounded-sm border border-border-input transition-colors">
+            <span class="float-label pointer-events-none absolute inset-0 flex items-center pl-2">
+              <span class="font-switzer font-medium text-xxs text-alpha-50 whitespace-nowrap">SM input</span>
+            </span>
+            <input class="float-native flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white" />
+          </div>
+          <div id="float-md" class="floating-input relative flex items-center h-8 gap-1.5 pl-3 pr-1.5 rounded-sm border border-border-input transition-colors">
+            <span class="float-label pointer-events-none absolute inset-0 flex items-center pl-3">
+              <span class="font-switzer font-medium text-xxs text-alpha-50 whitespace-nowrap">MD input</span>
+            </span>
+            <input class="float-native flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xxs text-fg-white" />
+          </div>
+          <div id="float-lg" class="floating-input relative flex items-center h-10 gap-1.5 pl-3 pr-2 rounded-sm border border-border-input transition-colors">
+            <span class="float-label pointer-events-none absolute inset-0 flex items-center pl-3">
+              <span class="font-switzer font-medium text-xs text-alpha-50 whitespace-nowrap">LG input</span>
+            </span>
+            <input class="float-native flex-1 min-w-0 bg-transparent outline-none font-switzer font-medium text-xs text-fg-white" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- CONFIRM BUTTON (corrected tokens + blur)   -->
+    <!-- ══════════════════════════════════════════ -->
+    <section>
+      <h2 class="text-lg font-semibold mb-8">Confirm Button</h2>
+
+      <!-- ── Mobile — Buy ── -->
+      <div class="mb-10">
+        <div class="section-label">Mobile — Buy</div>
+        <div class="flex flex-col gap-3" style="max-width:280px">
+          <!-- Default -->
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Default</div>
+          <div
+            class="confirm-btn relative inline-flex h-10 w-full items-center overflow-hidden rounded-sm border p-1"
+            style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+            data-type="buy" data-use="mobile"
+          >
+            <div class="confirm-slide-fill pointer-events-none absolute inset-y-0 left-0" style="width:0%;background:rgba(0,255,163,0.25);transition:none"></div>
+            <span class="confirm-label pointer-events-none absolute inset-0 flex items-center justify-center font-switzer text-xxs font-medium uppercase" style="color:#ffffffe5">
+              Swipe to start DCA
+            </span>
+            <div
+              class="confirm-thumb relative z-10 flex size-8 shrink-0 cursor-grab items-center justify-center rounded-sm select-none"
+              style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);color:#ffffffcc;transform:translateX(0px);transition:transform 300ms ease-out"
+            >
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0"><path d="M6 17L11 12L6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17L18 12L13 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Slide (static preview) -->
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Slide (in progress)</div>
+          <div
+            class="relative inline-flex h-10 w-full items-center overflow-hidden rounded-sm border p-1"
+            style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+          >
+            <div class="pointer-events-none absolute inset-y-0 left-0" style="width:55%;background:rgba(0,255,163,0.25)"></div>
+            <span class="pointer-events-none absolute inset-0 flex items-center justify-center font-switzer text-xxs font-medium uppercase" style="color:#ffffffe5;opacity:0.18">Swipe to start DCA</span>
+            <div class="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-sm" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);color:#ffffffcc;transform:translateX(132px)">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0"><path d="M6 17L11 12L6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17L18 12L13 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Complete -->
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Complete</div>
+          <div class="inline-flex h-10 w-full items-center overflow-hidden rounded-sm border p-1" style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)">
+            <span class="flex h-full flex-1 items-center justify-center gap-2 rounded-sm overflow-hidden px-4" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0" style="color:#3ed69e"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="font-switzer text-xxs font-semibold uppercase text-fg-white">Bought</span>
+            </span>
+          </div>
+
+          <!-- Disabled -->
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Disabled</div>
+          <div class="inline-flex h-10 w-full items-center overflow-hidden rounded-sm border border-alpha-10 bg-alpha-5 pointer-events-none p-1">
+            <span class="flex-1 text-center font-switzer text-xxs font-medium uppercase text-alpha-40">Swipe to start DCA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Mobile — Sell ── -->
+      <div class="mb-10">
+        <div class="section-label">Mobile — Sell</div>
+        <div class="flex flex-col gap-3" style="max-width:280px">
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Default</div>
+          <div
+            class="confirm-btn relative inline-flex h-10 w-full items-center overflow-hidden rounded-sm border p-1"
+            style="border-color:#ff4b6066;background-image:linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+            data-type="sell" data-use="mobile"
+          >
+            <div class="confirm-slide-fill pointer-events-none absolute inset-y-0 left-0" style="width:0%;background:rgba(255,102,120,0.25);transition:none"></div>
+            <span class="confirm-label pointer-events-none absolute inset-0 flex items-center justify-center font-switzer text-xxs font-medium uppercase" style="color:#ffffffe5">Swipe to sell</span>
+            <div class="confirm-thumb relative z-10 flex size-8 shrink-0 cursor-grab items-center justify-center rounded-sm select-none" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);color:#ffffffcc;transform:translateX(0px);transition:transform 300ms ease-out">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0"><path d="M6 17L11 12L6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17L18 12L13 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Complete</div>
+          <div class="inline-flex h-10 w-full items-center overflow-hidden rounded-sm border p-1" style="border-color:#ff4b6066;background-image:linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)">
+            <span class="flex h-full flex-1 items-center justify-center gap-2 rounded-sm overflow-hidden px-4" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0" style="color:#ff4b60"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="font-switzer text-xxs font-semibold uppercase text-fg-white">Sold</span>
+            </span>
+          </div>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Disabled</div>
+          <div class="inline-flex h-10 w-full items-center overflow-hidden rounded-sm border border-alpha-10 bg-alpha-5 pointer-events-none p-1">
+            <span class="flex-1 text-center font-switzer text-xxs font-medium uppercase text-alpha-40">Swipe to sell</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Desktop — Buy & Sell ── -->
+      <div class="mb-10">
+        <div class="section-label">Desktop — Buy &amp; Sell</div>
+        <div class="flex flex-col gap-3" style="max-width:236px">
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Buy — Default</div>
+          <button
+            class="confirm-btn inline-flex h-8 w-full items-center overflow-hidden rounded-sm border p-0.5 transition-all duration-150 cursor-pointer"
+            style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+            data-type="buy" data-use="desktop"
+            data-gradient-default="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+            data-gradient-hover="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,rgba(0,255,163,0.25) 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+          >
+            <span class="confirm-content flex flex-1 items-center justify-center gap-1 px-2">
+              <span class="font-switzer text-xs font-medium uppercase" style="color:#ffffffe5">Confirm buy</span>
+              <span class="inline-flex items-center gap-1 rounded-sm pl-0.5 pr-1.5 py-0.5" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+                <span class="inline-flex items-center justify-center rounded-xs bg-alpha-dark-50 border border-alpha-20 p-0.5"><svg viewBox="0 0 12 12" fill="none" style="width:16px;height:16px"><defs><linearGradient id="cb-sol1" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-sol2" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-sol3" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-sol-c)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-sol1)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-sol2)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-sol3)"/></g><clipPath id="cb-sol-c"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg></span>
+                <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">1.00</span>
+              </span>
+            </span>
+          </button>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Buy — Hover</div>
+          <div class="inline-flex h-8 w-full items-center overflow-hidden rounded-sm border p-0.5" style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,rgba(0,255,163,0.25) 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)">
+            <span class="flex flex-1 items-center justify-center gap-1 px-2">
+              <span class="font-switzer text-xs font-medium uppercase" style="color:#ffffffe5">Confirm buy</span>
+              <span class="inline-flex items-center gap-1 rounded-sm pl-0.5 pr-1.5 py-0.5" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+                <span class="inline-flex items-center justify-center rounded-xs bg-alpha-dark-50 border border-alpha-20 p-0.5"><svg viewBox="0 0 12 12" fill="none" style="width:16px;height:16px"><defs><linearGradient id="cb-sol1h" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-sol2h" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-sol3h" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-sol-ch)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-sol1h)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-sol2h)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-sol3h)"/></g><clipPath id="cb-sol-ch"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg></span>
+                <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">1.00</span>
+              </span>
+            </span>
+          </div>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Buy — Complete</div>
+          <div class="inline-flex h-8 w-full items-center overflow-hidden rounded-sm border p-1" style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)">
+            <span class="flex h-full flex-1 items-center justify-center gap-2 rounded-sm overflow-hidden px-4" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0" style="color:#3ed69e"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="font-switzer text-xxs font-semibold uppercase text-fg-white">Bought</span>
+            </span>
+          </div>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Buy — Disabled</div>
+          <div class="inline-flex h-8 w-full items-center overflow-hidden rounded-sm border border-alpha-10 bg-alpha-5 pointer-events-none p-0.5">
+            <span class="flex flex-1 items-center justify-center gap-1 px-2">
+              <span class="font-switzer text-xs font-medium uppercase text-alpha-40">Confirm buy</span>
+              <span class="inline-flex items-center gap-1 rounded-sm bg-alpha-10 border border-alpha-10 pl-0.5 pr-1.5 py-0.5">
+                <span class="inline-flex items-center justify-center rounded-xs bg-alpha-dark-50 border border-alpha-20 p-0.5"><svg viewBox="0 0 12 12" fill="none" style="width:16px;height:16px"><defs><linearGradient id="cb-sol1d" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-sol2d" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-sol3d" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-sol-cd)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-sol1d)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-sol2d)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-sol3d)"/></g><clipPath id="cb-sol-cd"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg></span>
+                <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">1.00</span>
+              </span>
+            </span>
+          </div>
+
+          <div class="my-2"></div>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Sell — Default</div>
+          <button
+            class="confirm-btn inline-flex h-8 w-full items-center overflow-hidden rounded-sm border p-0.5 transition-all duration-150 cursor-pointer"
+            style="border-color:#ff4b6066;background-image:linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+            data-type="sell" data-use="desktop"
+            data-gradient-default="linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%)"
+            data-gradient-hover="linear-gradient(90deg,rgba(255,102,120,0.25) 0%,rgba(255,102,120,0.25) 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%)"
+          >
+            <span class="confirm-content flex flex-1 items-center justify-center gap-1 px-2">
+              <span class="font-switzer text-xs font-medium uppercase" style="color:#ffffffe5">Confirm sell</span>
+              <span class="inline-flex items-center gap-1 rounded-sm pl-0.5 pr-1.5 py-0.5" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+                <span class="inline-flex items-center justify-center rounded-xs bg-alpha-dark-50 border border-alpha-20 p-0.5"><span class="rounded-xxs overflow-hidden inline-flex" style="width:16px;height:16px;background:#2a2a2a"><span style="font-size:10px;display:flex;align-items:center;justify-content:center;width:100%;height:100%">🪙</span></span></span>
+                <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">0</span>
+              </span>
+            </span>
+          </button>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Sell — Complete</div>
+          <div class="inline-flex h-8 w-full items-center overflow-hidden rounded-sm border p-1" style="border-color:#ff4b6066;background-image:linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)">
+            <span class="flex h-full flex-1 items-center justify-center gap-2 rounded-sm overflow-hidden px-4" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0" style="color:#ff4b60"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="font-switzer text-xxs font-semibold uppercase text-fg-white">Sold</span>
+            </span>
+          </div>
+
+          <div class="section-label" style="font-size:10px;margin-bottom:-8px">Sell — Disabled</div>
+          <div class="inline-flex h-8 w-full items-center overflow-hidden rounded-sm border border-alpha-10 bg-alpha-5 pointer-events-none p-0.5">
+            <span class="flex flex-1 items-center justify-center gap-1 px-2">
+              <span class="font-switzer text-xs font-medium uppercase text-alpha-40">Confirm sell</span>
+              <span class="inline-flex items-center gap-1 rounded-sm bg-alpha-10 border border-alpha-10 pl-0.5 pr-1.5 py-0.5">
+                <span class="inline-flex items-center justify-center rounded-xs bg-alpha-dark-50 border border-alpha-20 p-0.5"><span class="rounded-xxs overflow-hidden inline-flex" style="width:16px;height:16px;background:#2a2a2a"><span style="font-size:10px;display:flex;align-items:center;justify-content:center;width:100%;height:100%">🪙</span></span></span>
+                <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">0</span>
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Quick — Buy & Sell ── -->
+      <div class="mb-10">
+        <div class="section-label">Quick — Buy &amp; Sell</div>
+        <div class="flex flex-wrap gap-3 items-start">
+          <!-- Buy Default -->
+          <button
+            class="confirm-btn inline-flex h-8 items-center gap-1 overflow-hidden rounded-sm border px-2 py-0.5 transition-all duration-150 cursor-pointer"
+            style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+            data-type="buy" data-use="quick"
+            data-gradient-default="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+            data-gradient-hover="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,rgba(0,255,163,0.25) 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+          >
+            <svg viewBox="0 0 12 12" fill="none" style="width:24px;height:24px;flex-shrink:0"><defs><linearGradient id="cb-q1" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-q2" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-q3" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-q-c)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-q1)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-q2)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-q3)"/></g><clipPath id="cb-q-c"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg>
+            <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">1.00</span>
+          </button>
+
+          <!-- Sell Default -->
+          <button
+            class="confirm-btn inline-flex h-8 items-center gap-1 overflow-hidden rounded-sm border px-2 py-0.5 transition-all duration-150 cursor-pointer"
+            style="border-color:#ff4b6066;background-image:linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+            data-type="sell" data-use="quick"
+            data-gradient-default="linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%)"
+            data-gradient-hover="linear-gradient(90deg,rgba(255,102,120,0.25) 0%,rgba(255,102,120,0.25) 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%)"
+          >
+            <svg viewBox="0 0 12 12" fill="none" style="width:24px;height:24px;flex-shrink:0"><defs><linearGradient id="cb-q1s" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-q2s" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-q3s" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-q-cs)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-q1s)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-q2s)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-q3s)"/></g><clipPath id="cb-q-cs"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg>
+            <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">1.00</span>
+          </button>
+
+          <!-- Disabled -->
+          <div class="inline-flex h-8 items-center gap-1 overflow-hidden rounded-sm border border-alpha-10 bg-alpha-5 pointer-events-none px-2 py-0.5">
+            <svg viewBox="0 0 12 12" fill="none" style="width:24px;height:24px;flex-shrink:0;opacity:0.5"><defs><linearGradient id="cb-qdis1" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-qdis2" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-qdis3" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-qdis-c)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-qdis1)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-qdis2)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-qdis3)"/></g><clipPath id="cb-qdis-c"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg>
+            <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-50">1.00</span>
+          </div>
+
+          <!-- Buy Complete -->
+          <div class="inline-flex h-8 items-center overflow-hidden rounded-sm border p-1" style="width:57px;border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)">
+            <span class="flex h-full flex-1 items-center justify-center rounded-sm overflow-hidden" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0" style="color:#3ed69e"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+
+          <!-- Sell Complete -->
+          <div class="inline-flex h-8 items-center overflow-hidden rounded-sm border p-1" style="width:57px;border-color:#ff4b6066;background-image:linear-gradient(90deg,rgba(255,102,120,0.25) 0%,transparent 100%),linear-gradient(90deg,#ff4b600d 0%,#ff4b600d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)">
+            <span class="flex h-full flex-1 items-center justify-center rounded-sm overflow-hidden" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+              <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0" style="color:#ff4b60"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Interactive demo ── -->
+      <div class="mb-2">
+        <div class="section-label">Interactive Demo</div>
+        <p class="text-xxs text-alpha-50 mb-4">Slide the mobile thumbs or click the desktop/quick buttons to see the confirm flow.</p>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-50 w-16 shrink-0">Mobile</span>
+            <div
+              class="confirm-btn relative inline-flex h-10 items-center overflow-hidden rounded-sm border p-1"
+              style="width:280px;border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+              data-type="buy" data-use="mobile"
+            >
+              <div class="confirm-slide-fill pointer-events-none absolute inset-y-0 left-0" style="width:0%;background:rgba(0,255,163,0.25);transition:none"></div>
+              <span class="confirm-label pointer-events-none absolute inset-0 flex items-center justify-center font-switzer text-xxs font-medium uppercase" style="color:#ffffffe5">Swipe to start DCA</span>
+              <div class="confirm-thumb relative z-10 flex size-8 shrink-0 cursor-grab items-center justify-center rounded-sm select-none" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);color:#ffffffcc;transform:translateX(0px);transition:transform 300ms ease-out">
+                <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0"><path d="M6 17L11 12L6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17L18 12L13 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-50 w-16 shrink-0">Desktop</span>
+            <button
+              class="confirm-btn inline-flex h-8 items-center overflow-hidden rounded-sm border p-0.5 transition-all duration-150 cursor-pointer"
+              style="width:236px;border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+              data-type="buy" data-use="desktop"
+              data-gradient-default="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+              data-gradient-hover="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,rgba(0,255,163,0.25) 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+            >
+              <span class="confirm-content flex flex-1 items-center justify-center gap-1 px-2">
+                <span class="font-switzer text-xs font-medium uppercase" style="color:#ffffffe5">Confirm buy</span>
+                <span class="inline-flex items-center gap-1 rounded-sm pl-0.5 pr-1.5 py-0.5" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)">
+                  <span class="inline-flex items-center justify-center rounded-xs bg-alpha-dark-50 border border-alpha-20 p-0.5"><svg viewBox="0 0 12 12" fill="none" style="width:16px;height:16px"><defs><linearGradient id="cb-demo1" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-demo2" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-demo3" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-demo-c)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-demo1)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-demo2)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-demo3)"/></g><clipPath id="cb-demo-c"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg></span>
+                  <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">1.00</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-50 w-16 shrink-0">Quick</span>
+            <button
+              class="confirm-btn inline-flex h-8 items-center gap-1 overflow-hidden rounded-sm border px-2 py-0.5 transition-all duration-150 cursor-pointer"
+              style="border-color:#3ed69e66;background-image:linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0px 5px 11px 0px rgba(0,0,0,0.34),0px 20px 20px 0px rgba(0,0,0,0.30),0px 45px 27px 0px rgba(0,0,0,0.18),0px 80px 32px 0px rgba(0,0,0,0.05),0px 125px 35px 0px rgba(0,0,0,0.01)"
+              data-type="buy" data-use="quick"
+              data-gradient-default="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,transparent 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+              data-gradient-hover="linear-gradient(90deg,rgba(0,255,163,0.25) 0%,rgba(0,255,163,0.25) 100%),linear-gradient(90deg,#3ed69e0d 0%,#3ed69e0d 100%)"
+            >
+              <svg viewBox="0 0 12 12" fill="none" style="width:24px;height:24px;flex-shrink:0"><defs><linearGradient id="cb-qdemo1" x1="10" y1="1" x2="4.5" y2="11.6" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-qdemo2" x1="7.6" y1="-0.2" x2="2.1" y2="10.4" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><linearGradient id="cb-qdemo3" x1="8.9" y1="0.4" x2="3.3" y2="11" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g clip-path="url(#cb-qdemo-c)"><path d="M2.6 8L1 9.6h9.8L12 8H2.6Z" fill="url(#cb-qdemo1)"/><path d="M2.6 2.1L1 3.7h9.8L12 2.1H2.6Z" fill="url(#cb-qdemo2)"/><path d="M9.4 5L12 6.6H2.2L1 5h8.4Z" fill="url(#cb-qdemo3)"/></g><clipPath id="cb-qdemo-c"><rect width="10" height="8" fill="white" transform="translate(1 2)"/></clipPath></svg>
+              <span class="font-switzer text-tiny font-medium uppercase tracking-wide text-alpha-100">1.00</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div><!-- /max-w -->
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- CONFIRM BUTTON JS                          -->
+  <!-- ══════════════════════════════════════════ -->
+  <script>
+    (function() {
+      var COLORS = {
+        buy:  { innerBg:'rgba(255,255,255,0.1)', innerBorder:'rgba(255,255,255,0.1)', check:'#3ed69e', fill:'rgba(0,255,163,0.25)' },
+        sell: { innerBg:'rgba(255,255,255,0.1)', innerBorder:'rgba(255,255,255,0.1)', check:'#ff4b60', fill:'rgba(255,102,120,0.25)' }
+      };
+      var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var COMPLETE_MS = 3000;
+      var THRESHOLD = 0.85;
+
+      function checkIcon(type) {
+        return '<span style="color:' + COLORS[type].check + '">' + CHECK_SVG + '</span>';
+      }
+      function innerSpan(type, content) {
+        var c = COLORS[type];
+        return '<span class="flex h-full flex-1 items-center justify-center gap-2 rounded-sm overflow-hidden px-4" style="background:' + c.innerBg + ';border:1px solid ' + c.innerBorder + '">' + content + '</span>';
+      }
+
+      document.querySelectorAll('.confirm-btn').forEach(function(btn) {
+        var use = btn.dataset.use;
+        var type = btn.dataset.type;
+        if (use === 'mobile') initSlide(btn, type);
+        else initClick(btn, type, use);
+      });
+
+      function initSlide(btn, type) {
+        var thumb = btn.querySelector('.confirm-thumb');
+        var fill  = btn.querySelector('.confirm-slide-fill');
+        var label = btn.querySelector('.confirm-label');
+        if (!thumb || !fill || !label) return;
+
+        var dragging = false, startX = 0, curX = 0;
+
+        function maxSlide() { return btn.offsetWidth - 8 - 32; }
+
+        function update(x) {
+          var mx = maxSlide();
+          var c = Math.max(0, Math.min(x, mx));
+          curX = c;
+          thumb.style.transition = 'none';
+          thumb.style.transform = 'translateX(' + c + 'px)';
+          fill.style.width = (c / mx * 100) + '%';
+          label.style.opacity = 1 - (c / mx) * 1.5;
+        }
+
+        function complete() {
+          var txt = type === 'buy' ? 'Bought' : 'Sold';
+          var saved = btn.innerHTML;
+          btn.innerHTML = innerSpan(type, checkIcon(type) + '<span class="font-switzer text-xxs font-semibold uppercase text-fg-white">' + txt + '</span>');
+          setTimeout(function() {
+            btn.innerHTML = saved;
+            initSlide(btn, type);
+          }, COMPLETE_MS);
+        }
+
+        function end() {
+          if (!dragging) return;
+          dragging = false;
+          thumb.style.cursor = 'grab';
+          var mx = maxSlide();
+          if (mx > 0 && curX / mx >= THRESHOLD) {
+            update(mx);
+            setTimeout(complete, 80);
+          } else {
+            thumb.style.transition = 'transform 300ms ease-out';
+            thumb.style.transform = 'translateX(0px)';
+            fill.style.width = '0%';
+            label.style.opacity = 1;
+            curX = 0;
+          }
+        }
+
+        thumb.addEventListener('touchstart', function(e) {
+          dragging = true; startX = e.touches[0].clientX - curX;
+          thumb.style.cursor = 'grabbing'; e.preventDefault();
+        });
+        document.addEventListener('touchmove', function(e) { if (dragging) update(e.touches[0].clientX - startX); });
+        document.addEventListener('touchend', end);
+
+        thumb.addEventListener('mousedown', function(e) {
+          dragging = true; startX = e.clientX - curX;
+          thumb.style.cursor = 'grabbing'; e.preventDefault();
+        });
+        document.addEventListener('mousemove', function(e) { if (dragging) update(e.clientX - startX); });
+        document.addEventListener('mouseup', end);
+      }
+
+      function initClick(btn, type, use) {
+        var gDef = btn.dataset.gradientDefault;
+        var gHov = btn.dataset.gradientHover;
+
+        if (gDef && gHov) {
+          btn.addEventListener('mouseenter', function() { if (!btn.dataset.complete) btn.style.backgroundImage = gHov; });
+          btn.addEventListener('mouseleave', function() { if (!btn.dataset.complete) btn.style.backgroundImage = gDef; });
+        }
+
+        btn.addEventListener('click', function() {
+          if (btn.dataset.complete) return;
+          btn.dataset.complete = '1';
+
+          var txt = type === 'buy' ? 'Bought' : 'Sold';
+          var savedHTML = btn.innerHTML;
+          var savedClass = btn.className;
+          var savedWidth = btn.style.width;
+          var c = COLORS[type];
+
+          if (use === 'quick') {
+            btn.className = 'confirm-btn inline-flex h-8 items-center overflow-hidden rounded-sm border p-1 transition-all duration-150';
+            btn.style.width = '57px';
+            btn.innerHTML = '<span class="flex h-full flex-1 items-center justify-center rounded-sm overflow-hidden" style="background:' + c.innerBg + ';border:1px solid ' + c.innerBorder + '">' + checkIcon(type) + '</span>';
+          } else {
+            btn.className = 'confirm-btn inline-flex h-8 w-full items-center overflow-hidden rounded-sm border p-1 transition-all duration-150';
+            btn.innerHTML = innerSpan(type, checkIcon(type) + '<span class="font-switzer text-xxs font-semibold uppercase text-fg-white">' + txt + '</span>');
+          }
+
+          setTimeout(function() {
+            btn.innerHTML = savedHTML;
+            btn.className = savedClass;
+            btn.style.width = savedWidth;
+            delete btn.dataset.complete;
+            if (gDef) btn.style.backgroundImage = gDef;
+          }, COMPLETE_MS);
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    // ── Floating label logic ──
+    function getLabelText(wrap) {
+      return wrap.querySelector('.float-label span').textContent;
+    }
+
+    function setFloating(wrap, floating, focused) {
+      const borderDefault = 'var(--color-border-input)';
+      const borderHover   = 'var(--color-border-input-hover)';
+      const border = focused ? borderHover : borderDefault;
+      const label = getLabelText(wrap);
+      const floatEl = wrap.querySelector('.float-label');
+
+      if (floating) {
+        // Remove full border, keep b/l/r
+        wrap.style.borderTop    = 'none';
+        wrap.style.borderBottom = '1px solid ' + border;
+        wrap.style.borderLeft   = '1px solid ' + border;
+        wrap.style.borderRight  = '1px solid ' + border;
+
+        // Hide placeholder label
+        floatEl.style.display = 'none';
+
+        // Inject or update header
+        let hdr = wrap.querySelector('.float-header');
+        if (!hdr) {
+          hdr = document.createElement('div');
+          hdr.className = 'float-header pointer-events-none absolute flex items-end';
+          hdr.style.cssText = 'top:-6px;left:-1px;right:-1px';
+          wrap.appendChild(hdr);
+        }
+        hdr.innerHTML = `
+          <div style="height:6px;width:8px;border-top:1px solid ${border};border-left:1px solid ${border};border-radius:var(--radius-sm) 0 0 0;flex-shrink:0"></div>
+          <div style="flex-shrink:0;display:flex;align-items:center;padding:0 2px">
+            <span style="font-family:Inter,sans-serif;font-weight:400;font-size:var(--text-tiny);line-height:var(--leading-tight);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--color-alpha-50);white-space:nowrap">${label}</span>
+          </div>
+          <div style="flex:1;height:6px;min-width:0;border-top:1px solid ${border};border-right:1px solid ${border};border-radius:0 var(--radius-sm) 0 0"></div>
+        `;
+      } else {
+        // Restore full border
+        wrap.style.borderTop    = '';
+        wrap.style.borderBottom = '';
+        wrap.style.borderLeft   = '';
+        wrap.style.borderRight  = '';
+        wrap.style.border = '1px solid ' + borderDefault;
+        floatEl.style.display = '';
+        const hdr = wrap.querySelector('.float-header');
+        if (hdr) hdr.remove();
+      }
+    }
+
+    document.querySelectorAll('.floating-input').forEach(wrap => {
+      const input = wrap.querySelector('.float-native');
+
+      input.addEventListener('focus', () => {
+        setFloating(wrap, true, true);
+      });
+
+      input.addEventListener('blur', () => {
+        const hasVal = input.value.length > 0;
+        setFloating(wrap, hasVal, false);
+      });
+
+      input.addEventListener('input', () => {
+        // Keep floating while typing
+        const hdr = wrap.querySelector('.float-header');
+        if (hdr) {
+          const border = 'var(--color-border-input-hover)';
+          hdr.querySelectorAll('div').forEach(d => {
+            if (d.style.borderTop) d.style.borderTop = '1px solid ' + border;
+            if (d.style.borderLeft) d.style.borderLeft = '1px solid ' + border;
+            if (d.style.borderRight) d.style.borderRight = '1px solid ' + border;
+          });
+        }
+      });
+    });
+  </script>
+
+  <script>
+    function switchTab(el) {
+      const group = el.dataset.group;
+      const tab = el.dataset.tab;
+
+      // Reset triggers in this group
+      document.querySelectorAll(`[data-group="${group}"].tab-trigger`).forEach(t => {
+        t.dataset.state = 'inactive';
+      });
+      el.dataset.state = 'active';
+
+      // Switch content panels
+      document.querySelectorAll(`[data-group="${group}"].tab-content`).forEach(c => {
+        c.classList.remove('active');
+      });
+      const content = document.querySelector(`[data-content="${tab}"][data-group="${group}"]`);
+      if (content) content.classList.add('active');
+    }
+  </script>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- HEADER COMPONENT JS                        -->
+  <!-- ══════════════════════════════════════════ -->
+  <script>
+    (function () {
+      // ── SVG helpers ──────────────────────────────
+      const CHEVRON_DOWN = `<svg viewBox="0 0 16 16" fill="none" style="width:16px;height:16px;flex-shrink:0"><path d="M4 6L8 10L12 6" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const SEARCH_ICON  = `<svg viewBox="0 0 20 20" fill="none" style="width:18px;height:18px;flex-shrink:0"><circle cx="9" cy="9" r="5.5" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/><path d="M13 13l3 3" stroke="rgba(255,255,255,0.35)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+      const BELL_ICON    = `<svg viewBox="0 0 20 20" fill="none" style="width:20px;height:20px;flex-shrink:0"><path d="M10 2.5a5.5 5.5 0 0 0-5.5 5.5v3L3 13h14l-1.5-2V8A5.5 5.5 0 0 0 10 2.5Z" stroke="rgba(255,255,255,0.6)" stroke-width="1.3"/><path d="M8.5 13.5a1.5 1.5 0 0 0 3 0" stroke="rgba(255,255,255,0.6)" stroke-width="1.3"/></svg>`;
+      const LAYOUT_ICON  = `<svg viewBox="0 0 20 20" fill="none" style="width:20px;height:20px;flex-shrink:0"><rect x="3" y="3" width="6" height="14" rx="1.5" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/></svg>`;
+      const SETTINGS_ICO = `<svg viewBox="0 0 20 20" fill="none" style="width:20px;height:20px;flex-shrink:0"><circle cx="10" cy="10" r="2.5" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/><path d="M10 3v1.5M10 15.5V17M3 10h1.5M15.5 10H17M4.93 4.93l1.06 1.06M14 14l1.06 1.06M4.93 15.07l1.06-1.06M14 6l1.06-1.06" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+      const WALLET_ICON  = `<svg viewBox="0 0 12 12" fill="none" style="width:12px;height:12px;flex-shrink:0"><g clip-path="url(#pw-clip)"><path d="M9.125 7.5H9.12972M9.36111 7.5C9.36111 7.62821 9.2554 7.73214 9.125 7.73214C8.9946 7.73214 8.88889 7.62821 8.88889 7.5C8.88889 7.37179 8.9946 7.26786 9.125 7.26786C9.2554 7.26786 9.36111 7.37179 9.36111 7.5ZM11.25 5.17857V9.82143C11.25 10.3343 10.8272 10.75 10.3056 10.75H3.69444C3.17284 10.75 2.75 10.3343 2.75 9.82143V5.17857C2.75 4.48214 3.17284 4.25 3.69444 4.25L10.3056 4.25C10.8272 4.25 11.25 4.66574 11.25 5.17857Z" stroke="#ffe295" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.25 3.67857C10.25 3.16574 9.82716 2.75 9.30556 2.75L2.69444 2.75C2.17284 2.75 1.75 2.98214 1.75 3.67857V8.32143C1.75 8.83426 2.17284 9.25 2.69444 9.25" stroke="#ffe295" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.25 2.17857C9.25 1.66574 8.82716 1.25 8.30556 1.25L1.69444 1.25C1.17284 1.25 0.75 1.48214 0.75 2.17857V6.82143C0.75 7.33426 1.17284 7.75 1.69444 7.75" stroke="#ffe295" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="pw-clip"><rect width="12" height="12" fill="white"/></clipPath></defs></svg>`;
+
+      function solIcon() {
+        return `<svg viewBox="0 0 12 12" fill="none" style="width:12px;height:12px;flex-shrink:0">
+          <defs>
+            <linearGradient id="ps-g0" x1="10.0747" y1="1.05809" x2="4.55125" y2="11.6376" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient>
+            <linearGradient id="ps-g1" x1="7.65952" y1="-0.2027" x2="2.13611" y2="10.3769" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient>
+            <linearGradient id="ps-g2" x1="8.8594" y1="0.423739" x2="3.33599" y2="11.0033" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient>
+            <clipPath id="ps-clip"><rect width="10" height="7.83757" fill="white" transform="translate(1 2)"/></clipPath>
+          </defs>
+          <g clip-path="url(#ps-clip)">
+            <path d="M2.62485 7.98178C2.68519 7.92143 2.76817 7.88623 2.85618 7.88623H10.8371C10.9829 7.88623 11.0558 8.06224 10.9527 8.16534L9.37617 9.7419C9.31582 9.80225 9.23284 9.83745 9.14484 9.83745H1.16395C1.01811 9.83745 0.945189 9.66144 1.04828 9.55835L2.62485 7.98178Z" fill="url(#ps-g0)"/>
+            <path d="M2.62485 2.09555C2.68771 2.0352 2.77069 2 2.85618 2H10.8371C10.9829 2 11.0558 2.17601 10.9527 2.2791L9.37617 3.85567C9.31582 3.91602 9.23284 3.95122 9.14484 3.95122H1.16395C1.01811 3.95122 0.945189 3.77521 1.04828 3.67211L2.62485 2.09555Z" fill="url(#ps-g1)"/>
+            <path d="M9.37617 5.01987C9.31582 4.95952 9.23284 4.92432 9.14484 4.92432H1.16395C1.01811 4.92432 0.945189 5.10033 1.04828 5.20342L2.62485 6.77999C2.68519 6.84033 2.76817 6.87554 2.85618 6.87554H10.8371C10.9829 6.87554 11.0558 6.69952 10.9527 6.59643L9.37617 5.01987Z" fill="url(#ps-g2)"/>
+          </g>
+        </svg>`;
+      }
+
+      const NAV_ITEMS = ['Trade','Trenches','Orders','Discover','Rewards'];
+
+      function navLink(label, active) {
+        const style = active
+          ? 'background:rgba(255,206,79,0.20);color:#ffce4f;border:none;outline:none;'
+          : 'color:#eae8e1;border:none;outline:none;background:transparent;';
+        return `<button type="button" class="hdr-nav-btn flex items-center justify-center px-4 py-2 rounded-[6px] font-switzer font-medium text-[14px] leading-[18px] cursor-pointer transition-colors" style="${style}" data-id="${label.toLowerCase()}">${label}</button>`;
+      }
+
+      function searchBar() {
+        return `<div class="hdr-search-bar flex items-center gap-2 px-2 rounded-[6px]"
+          style="width:320px;height:34px;flex-shrink:0;border:1px solid rgba(255,255,255,0.12);background:transparent;transition:border-color 150ms;position:relative;z-index:1">
+          ${SEARCH_ICON}
+          <span class="font-switzer font-medium text-[12px] uppercase" style="color:#a6a6a6;letter-spacing:0.02em;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Search by token or CA...</span>
+        </div>`;
+      }
+
+      // Figma assets for CopyCA widget (node 15859-21541)
+      const COPYCA_TOKEN_IMG    = 'https://www.figma.com/api/mcp/asset/bfe3b09b-92a8-405c-b666-3aed6465b298';
+      const COPYCA_SETTINGS_IMG = 'https://www.figma.com/api/mcp/asset/0cddec4a-ba2c-4a3c-b960-3fd9d54a70b5';
+      const COPYCA_SETTINGS_HOV = 'https://www.figma.com/api/mcp/asset/727af354-2bef-4fac-a81c-8ba072ca8519';
+      const QBS_SOL_SVG = `<svg viewBox="0 0 12 12" fill="none" style="width:12px;height:12px;flex-shrink:0">
+        <defs>
+          <linearGradient id="qbs2-g0" x1="10.0747" y1="1.05809" x2="4.55125" y2="11.6376" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient>
+          <linearGradient id="qbs2-g1" x1="7.65952" y1="-0.2027" x2="2.13611" y2="10.3769" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient>
+          <linearGradient id="qbs2-g2" x1="8.8594" y1="0.423739" x2="3.33599" y2="11.0033" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient>
+          <clipPath id="qbs2-clip"><rect width="10" height="7.83757" fill="white" transform="translate(1 2)"/></clipPath>
+        </defs>
+        <g clip-path="url(#qbs2-clip)">
+          <path d="M2.62485 7.98178C2.68519 7.92143 2.76817 7.88623 2.85618 7.88623H10.8371C10.9829 7.88623 11.0558 8.06224 10.9527 8.16534L9.37617 9.7419C9.31582 9.80225 9.23284 9.83745 9.14484 9.83745H1.16395C1.01811 9.83745 0.945189 9.66144 1.04828 9.55835L2.62485 7.98178Z" fill="url(#qbs2-g0)"/>
+          <path d="M2.62485 2.09555C2.68771 2.0352 2.77069 2 2.85618 2H10.8371C10.9829 2 11.0558 2.17601 10.9527 2.2791L9.37617 3.85567C9.31582 3.91602 9.23284 3.95122 9.14484 3.95122H1.16395C1.01811 3.95122 0.945189 3.77521 1.04828 3.67211L2.62485 2.09555Z" fill="url(#qbs2-g1)"/>
+          <path d="M9.37617 5.01987C9.31582 4.95952 9.23284 4.92432 9.14484 4.92432H1.16395C1.01811 4.92432 0.945189 5.10033 1.04828 5.20342L2.62485 6.77999C2.68519 6.84033 2.76817 6.87554 2.85618 6.87554H10.8371C10.9829 6.87554 11.0558 6.69952 10.9527 6.59643L9.37617 5.01987Z" fill="url(#qbs2-g2)"/>
+        </g>
+      </svg>`;
+
+      const QBS_ROW_VALUES = ['1.25','0.25','0.75','0.1'];
+
+      // Shared panel style for sub-dropdowns
+      const PV_DD_PANEL_STYLE = 'position:absolute;top:calc(100% + 4px);min-width:160px;background:rgba(58,58,58,0.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #474747;border-radius:8px;box-shadow:0px 5px 11px rgba(0,0,0,0.34),0px 20px 20px rgba(0,0,0,0.30),0px 45px 27px rgba(0,0,0,0.18),0px 80px 32px rgba(0,0,0,0.05);z-index:200;overflow:hidden';
+
+      // Wallet SVG inline
+      const PV_WALLET_SVG = `<svg viewBox="0 0 12 12" fill="none" style="width:12px;height:12px;flex-shrink:0"><g clip-path="url(#pv-qbs-wclip)"><path d="M9.125 7.5H9.12972M9.36111 7.5C9.36111 7.62821 9.2554 7.73214 9.125 7.73214C8.9946 7.73214 8.88889 7.62821 8.88889 7.5C8.88889 7.37179 8.9946 7.26786 9.125 7.26786C9.2554 7.26786 9.36111 7.37179 9.36111 7.5ZM11.25 5.17857V9.82143C11.25 10.3343 10.8272 10.75 10.3056 10.75H3.69444C3.17284 10.75 2.75 10.3343 2.75 9.82143V5.17857C2.75 4.48214 3.17284 4.25 3.69444 4.25L10.3056 4.25C10.8272 4.25 11.25 4.66574 11.25 5.17857Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.25 3.67857C10.25 3.16574 9.82716 2.75 9.30556 2.75L2.69444 2.75C2.17284 2.75 1.75 2.98214 1.75 3.67857V8.32143C1.75 8.83426 2.17284 9.25 2.69444 9.25" stroke="white" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.25 2.17857C9.25 1.66574 8.82716 1.25 8.30556 1.25L1.69444 1.25C1.17284 1.25 0.75 1.48214 0.75 2.17857V6.82143C0.75 7.33426 1.17284 7.75 1.69444 7.75" stroke="white" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="pv-qbs-wclip"><rect width="12" height="12" fill="white"/></clipPath></defs></svg>`;
+
+      const PV_WALLET_BADGE = `<div class="flex items-center gap-1 rounded-[4px] shrink-0" style="background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.10);padding:2px 4px">${PV_WALLET_SVG}<span class="font-switzer font-medium text-[10px] uppercase text-white" style="letter-spacing:0.04em;line-height:12px">1</span></div>`;
+
+      const PV_WALLET_ITEMS = [
+        {name:'Dropdown item', balance:'$142.5', selected:true},
+        {name:'Meme wallet',   balance:'$142.5', selected:false},
+        {name:'Test wallet',   balance:'$142.5', selected:false},
+      ];
+
+      function pvWalletRow(item, rowIdx, itemIdx) {
+        const radio = item.selected
+          ? `<div class="shrink-0 rounded-full flex items-center justify-center" style="width:8px;height:8px;margin-left:4px;background:#ffce4f"><div style="width:3px;height:3px;border-radius:50%;background:#1a1a1a"></div></div>`
+          : `<div class="shrink-0 rounded-full" style="width:8px;height:8px;margin-left:4px;border:1px solid rgba(255,255,255,0.2)"></div>`;
+        return `<div class="pv-qbs-wallet-row flex items-center gap-[6px] cursor-pointer" style="height:32px;padding:0 8px 0 6px" data-row="${rowIdx}" data-idx="${itemIdx}" onclick="pvQbsPickWallet(this)">${PV_WALLET_BADGE}<span class="font-switzer font-medium text-[12px] flex-1" style="color:rgba(255,255,255,0.7);line-height:18px;white-space:nowrap">${item.name}</span><span class="font-switzer font-medium text-[10px] text-white uppercase shrink-0" style="letter-spacing:0.02em;line-height:12px">${item.balance}</span>${radio}</div>`;
+      }
+
+      function pvWalletPanel(rowIdx) {
+        return `<div id="pv-qbs-wallet-panel-${rowIdx}" style="display:none;left:0;${PV_DD_PANEL_STYLE}">${PV_WALLET_ITEMS.map((item,i)=>pvWalletRow(item,rowIdx,i)).join('')}</div>`;
+      }
+
+      const PV_PRESET_ITEMS = [
+        {name:'Normal', colors:['#00c853','#ffce4f','#ffce4f'], selected:true},
+        {name:'Fast',   colors:['#ff1744','#ff6d00','#ffce4f'], selected:false},
+        {name:'Insane', colors:['#ff1744','#ff1744','#ff1744'], selected:false},
+      ];
+
+      function pvZapSvg(color) {
+        return `<svg viewBox="0 0 24 24" fill="none" style="width:12px;height:12px;flex-shrink:0"><path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" fill="${color}" stroke="${color}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+      }
+
+      function pvPresetRow(item, rowIdx, itemIdx) {
+        const radio = item.selected
+          ? `<div class="shrink-0 rounded-full flex items-center justify-center" style="width:8px;height:8px;margin-left:4px;background:#ffce4f"><div style="width:3px;height:3px;border-radius:50%;background:#1a1a1a"></div></div>`
+          : `<div class="shrink-0 rounded-full" style="width:8px;height:8px;margin-left:4px;border:1px solid rgba(255,255,255,0.2)"></div>`;
+        return `<div class="flex items-center gap-[6px] cursor-pointer" style="height:32px;padding:0 8px 0 6px" data-row="${rowIdx}" data-idx="${itemIdx}" onclick="pvQbsPickPreset(this)">${pvZapSvg(item.colors[0])}${pvZapSvg(item.colors[1])}${pvZapSvg(item.colors[2])}<span class="font-switzer font-medium text-[12px] flex-1" style="color:rgba(255,255,255,0.7);line-height:18px;white-space:nowrap">${item.name}</span>${radio}</div>`;
+      }
+
+      function pvPresetPanel(rowIdx) {
+        const rows = PV_PRESET_ITEMS.map((item,i)=>pvPresetRow(item,rowIdx,i)).join('');
+        const editRow = `<div style="border-top:1px solid rgba(255,255,255,0.08)"><div class="flex items-center justify-center cursor-pointer" style="height:32px;padding:0 8px" onclick="document.getElementById('pv-qbs-preset-panel-${rowIdx}').style.display='none'"><span class="font-switzer font-semibold text-[12px] uppercase text-white" style="letter-spacing:0.04em;line-height:18px">✎ EDIT</span></div></div>`;
+        return `<div id="pv-qbs-preset-panel-${rowIdx}" style="display:none;right:0;${PV_DD_PANEL_STYLE}">${rows}${editRow}</div>`;
+      }
+
+      function pvFloatingInput(value) {
+        return `<div class="relative flex items-center shrink-0" style="width:90px;height:24px">
+          <div class="absolute inset-0 pointer-events-none" style="border-bottom:1px solid #474747;border-left:1px solid #474747;border-right:1px solid #474747;border-radius:6px"></div>
+          <div class="absolute flex items-end pointer-events-none" style="top:-6px;left:-1px;right:-1px">
+            <div style="width:8px;height:6px;border-top:1px solid #474747;border-left:1px solid #474747;border-top-left-radius:6px"></div>
+            <span class="font-switzer text-[10px] px-[2px]" style="color:rgba(255,255,255,0.5);letter-spacing:0.04em;line-height:12px;white-space:nowrap">Buy amt</span>
+            <div style="flex:1;height:6px;border-top:1px solid #474747;border-right:1px solid #474747;border-top-right-radius:6px"></div>
+          </div>
+          <input type="text" value="${value}" placeholder="0.0" class="font-switzer font-medium text-[12px] bg-transparent border-0 outline-none w-full" style="line-height:18px;padding:0 4px 0 8px;height:100%;color:white" />
+        </div>`;
+      }
+
+      function pvWalletTrigger(rowIdx) {
+        return `<div class="relative shrink-0" id="pv-qbs-wallet-wrap-${rowIdx}">
+          <div class="flex items-center gap-1 cursor-pointer" style="border:1px solid rgba(255,255,255,0.15);border-radius:6px;height:24px;padding:0 2px 0 4px" onclick="pvQbsToggleWallet(${rowIdx},event)">
+            ${PV_WALLET_BADGE}
+            <div class="flex items-center gap-[2px]">${QBS_SOL_SVG}<span class="font-switzer font-medium text-[12px] text-white" style="line-height:18px">21.22</span></div>
+            <svg viewBox="0 0 16 16" fill="none" class="pv-qbs-chev-${rowIdx}" style="width:12px;height:12px;flex-shrink:0;transition:transform 150ms"><path d="M4 6L8 10L12 6" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          ${pvWalletPanel(rowIdx)}
+        </div>`;
+      }
+
+      function pvPresetTrigger(rowIdx) {
+        return `<div class="relative shrink-0" id="pv-qbs-preset-wrap-${rowIdx}">
+          <div class="flex items-center gap-[2px] cursor-pointer" style="border:1px solid rgba(255,255,255,0.15);border-radius:6px;height:24px;padding:0 2px 0 6px" onclick="pvQbsTogglePreset(${rowIdx},event)">
+            ${pvZapSvg('#00c853')}${pvZapSvg('#ffce4f')}${pvZapSvg('#ffce4f')}
+            <svg viewBox="0 0 16 16" fill="none" class="pv-qbs-pchev-${rowIdx}" style="width:12px;height:12px;flex-shrink:0;transition:transform 150ms"><path d="M4 6L8 10L12 6" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          ${pvPresetPanel(rowIdx)}
+        </div>`;
+      }
+
+      function quickBuySetupModal() {
+        const rows = QBS_ROW_VALUES.map((val, i) => `
+          <div class="flex items-center gap-1" style="position:relative">
+            ${pvFloatingInput(val)}
+            ${pvWalletTrigger(i)}
+            ${pvPresetTrigger(i)}
+          </div>`).join('');
+
+        return `<div id="pv-quick-buy-setup" class="absolute flex-col gap-[2px] rounded-[8px]"
+          style="display:none;top:calc(100% + 6px);right:0;width:310px;background:rgba(38,38,38,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.10);box-shadow:0px 5px 11px rgba(0,0,0,0.34),0px 20px 20px rgba(0,0,0,0.30),0px 45px 27px rgba(0,0,0,0.18),0px 80px 32px rgba(0,0,0,0.05);z-index:100;overflow:visible">
+          <div class="flex flex-col gap-3 p-2">
+            <div class="flex items-center gap-[6px]">
+              <svg viewBox="0 0 24 24" fill="none" style="width:14px;height:14px;flex-shrink:0"><path d="M13 2L4.5 13.5H12L11 22L19.5 10.5H12L13 2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span class="font-switzer font-medium text-[12px] uppercase text-white" style="line-height:18px">Quick buy setup</span>
+            </div>
+            <div class="flex flex-col gap-3">${rows}</div>
+          </div>
+          <div class="p-1 w-full">
+            <button onclick="pvCloseQBS()" class="w-full flex items-center justify-center rounded-[6px] font-switzer font-semibold text-[12px] uppercase text-white cursor-pointer"
+              style="height:24px;background:transparent;border:none;outline:none;letter-spacing:0.02em;line-height:18px">RESET</button>
+          </div>
+        </div>`;
+      }
+
+      function copyCAWidget(token, amount, chain) {
+        return `<div id="pv-copy-ca-wrapper" class="relative" style="flex-shrink:0">
+          <div class="flex items-center rounded-[6px] overflow-hidden" style="border:1px solid #474747;height:24px">
+            <div class="flex items-center gap-1 p-1">
+              <div class="rounded-[4px] overflow-hidden shrink-0" style="width:16px;height:16px">
+                <img src="${COPYCA_TOKEN_IMG}" alt="" style="width:16px;height:16px;object-fit:cover" />
+              </div>
+              <span class="font-switzer font-medium text-[10px] uppercase text-[#d9d9d9]" style="letter-spacing:0.04em;line-height:12px">${token}</span>
+            </div>
+            <div id="pv-copy-ca-settings-btn" class="flex items-center justify-center self-stretch px-1.5 cursor-pointer"
+              style="border-left:1px solid #474747;border-right:1px solid #474747;background:transparent;transition:background 150ms"
+              onmouseenter="this.style.background='rgba(255,255,255,0.10)';this.querySelector('img').src='${COPYCA_SETTINGS_HOV}'"
+              onmouseleave="if(!window._pvQbsOpen)this.style.background='transparent';this.querySelector('img').src='${COPYCA_SETTINGS_IMG}'"
+              onclick="pvToggleQBS(event)">
+              <img src="${COPYCA_SETTINGS_IMG}" alt="" style="width:16px;height:16px" />
+            </div>
+            <div class="flex items-center gap-[2px] pl-1.5 pr-1 self-stretch cursor-pointer"
+              style="background:rgba(255,255,255,0.06);transition:background 150ms"
+              onmouseenter="this.style.background='rgba(255,255,255,0.10)'"
+              onmouseleave="this.style.background='rgba(255,255,255,0.06)'">
+              <span class="font-switzer font-medium text-[12px] uppercase text-[#d9d9d9]" style="line-height:18px">${amount}</span>
+              <svg viewBox="0 0 12 12" fill="none" style="width:12px;height:12px;flex-shrink:0">
+                <defs>
+                  <linearGradient id="cca2-g0" x1="10.3834" y1="2.50439" x2="1.87648" y2="9.89296" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/>
+                  </linearGradient>
+                  <linearGradient id="cca2-g1" x1="8.58064" y1="0.350647" x2="0.0737305" y2="7.73922" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/>
+                  </linearGradient>
+                  <linearGradient id="cca2-g2" x1="9.47851" y1="1.42505" x2="0.971602" y2="8.81362" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/>
+                  </linearGradient>
+                  <clipPath id="cca2-clip"><rect width="10" height="7.83757" fill="white" transform="translate(1 2)"/></clipPath>
+                </defs>
+                <g clip-path="url(#cca2-clip)">
+                  <path d="M3.55353 9.08368C3.65876 8.97441 3.80701 8.91113 3.96338 8.91113H10.8477C11.1083 8.91113 11.2386 9.22986 11.0543 9.41992L8.44601 12.0833C8.34079 12.1926 8.19253 12.2559 8.03616 12.2559H1.15186C0.891235 12.2559 0.760925 11.9372 0.945233 11.7471L3.55353 9.08368Z" fill="url(#cca2-g0)"/>
+                  <path d="M3.55353 2.17227C3.66279 2.063 3.81104 2 3.96338 2H10.8477C11.1083 2 11.2386 2.31872 11.0543 2.50878L8.44601 5.17218C8.34079 5.28145 8.19253 5.34473 8.03616 5.34473H1.15186C0.891235 5.34473 0.760925 5.026 0.945233 4.83594L3.55353 2.17227Z" fill="url(#cca2-g1)"/>
+                  <path d="M8.44601 5.61914C8.34079 5.50987 8.19253 5.44659 8.03616 5.44659H1.15186C0.891235 5.44659 0.760925 5.76532 0.945233 5.95538L3.55353 8.61878C3.65876 8.72804 3.80701 8.79133 3.96338 8.79133H10.8477C11.1083 8.79133 11.2386 8.4726 11.0543 8.28254L8.44601 5.61914Z" fill="url(#cca2-g2)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          ${quickBuySetupModal()}
+        </div>`;
+      }
+
+      function rightLoggedIn(wallets, balance, notif) {
+        return `
+          ${copyCAWidget('ROBOT','21.2','SOL')}
+          <div class="flex items-center h-full">
+            <div class="flex items-center gap-[2px] h-full">
+              <!-- Bell -->
+              <div class="relative flex items-center justify-center rounded-[6px] cursor-pointer" style="width:40px;height:40px">
+                ${BELL_ICON}
+                ${notif > 0 ? `<span class="absolute flex items-center justify-center bg-[#ffce4f] border border-black rounded-[4px]" style="top:4px;right:6px;width:12px;min-height:10px;font-size:9px;font-weight:500;color:#000;letter-spacing:0.04em;line-height:12px">${notif}</span>` : ''}
+              </div>
+              <div class="w-px self-stretch" style="background:rgba(255,255,255,0.08)"></div>
+              <!-- Layout -->
+              <div class="flex items-center justify-center rounded-[6px] cursor-pointer" style="width:40px;height:40px">
+                ${LAYOUT_ICON}
+              </div>
+            </div>
+          </div>
+          <!-- Wallet badge -->
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center rounded-[6px]" style="border:1px solid #474747;height:24px">
+              <div class="flex items-center gap-[2px] px-1">
+                ${WALLET_ICON}
+                <span class="font-switzer font-medium text-[12px] uppercase text-center" style="color:#ffe295;line-height:18px">${wallets}</span>
+              </div>
+              <div class="w-px self-stretch" style="background:#474747"></div>
+              <div class="flex items-center gap-[2px] justify-center px-1" style="width:64px">
+                <span class="font-switzer font-medium text-[12px] uppercase text-[#d9d9d9]" style="line-height:18px">${balance}</span>
+                ${solIcon()}
+              </div>
+            </div>
+            <!-- Avatar -->
+            <div class="flex items-center gap-[2px] cursor-pointer">
+              <div class="rounded-[6px] flex items-center justify-center bg-[#2a2a2a]" style="width:32px;height:32px;font-size:18px">🐵</div>
+              ${CHEVRON_DOWN}
+            </div>
+          </div>`;
+      }
+
+      function rightLoggedOut(ctaLabel) {
+        return `<button type="button" class="flex items-center justify-center px-4 rounded-[6px] font-switzer font-semibold text-[12px] uppercase cursor-pointer" style="height:32px;background:#ffce4f;color:#101010;letter-spacing:0.04em;line-height:18px">${ctaLabel}</button>`;
+      }
+
+      function buildHeader(activeNav, loggedIn, ctaLabel) {
+        return `<header class="relative w-full flex items-center justify-between px-2 bg-[#101010]" style="height:50px;padding-top:6px;padding-bottom:4px;overflow:visible">
+          <div class="absolute top-0 left-0 right-0 pointer-events-none" style="height:2px;background:linear-gradient(90deg,#00FFA3 0%,#DC1FFF 100%);z-index:0"></div>
+          <!-- Left -->
+          <div class="flex items-center gap-6 h-full" style="flex-shrink:0;position:relative;z-index:1">
+            <div class="relative flex items-center" style="width:60px;height:40px;flex-shrink:0">
+              <img src="Icons/logo.svg" alt="Bananagun" style="width:60px;height:40px;position:absolute;top:2px;left:0;pointer-events:none" />
+            </div>
+            <nav class="flex items-center gap-[2px]">
+              ${NAV_ITEMS.map(l => navLink(l, activeNav === l.toLowerCase())).join('')}
+            </nav>
+          </div>
+          <!-- Center -->
+          ${searchBar()}
+          <!-- Right -->
+          <div class="flex items-center gap-1" style="flex-shrink:0">
+            ${loggedIn ? rightLoggedIn('1, 4, 6','21.22',3) : rightLoggedOut(ctaLabel || 'Login')}
+          </div>
+        </header>`;
+      }
+
+      // Render the 3 static variants
+      document.getElementById('hdr-loggedout').innerHTML = buildHeader(null, false, 'Login');
+      document.getElementById('hdr-sol').innerHTML = buildHeader('trade', true);
+      document.getElementById('hdr-active').innerHTML = buildHeader('trenches', true);
+
+      // Hover behaviour on nav buttons
+      document.querySelectorAll('.hdr-nav-btn').forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+          if (btn.style.background === 'transparent' || !btn.style.background) {
+            btn.style.background = 'rgba(255,255,255,0.06)';
+          }
+        });
+        btn.addEventListener('mouseleave', () => {
+          if (btn.style.background === 'rgba(255,255,255,0.06)') {
+            btn.style.background = 'transparent';
+          }
+        });
+      });
+
+      // Search bar hover/focus behaviour
+      document.querySelectorAll('.hdr-search-bar').forEach(bar => {
+        bar.addEventListener('mouseenter', () => {
+          if (!bar.dataset.focused) bar.style.borderColor = 'rgba(255,255,255,0.28)';
+        });
+        bar.addEventListener('mouseleave', () => {
+          if (!bar.dataset.focused) bar.style.borderColor = 'rgba(255,255,255,0.12)';
+        });
+        bar.addEventListener('focusin', () => {
+          bar.dataset.focused = '1';
+          bar.style.borderColor = 'rgba(255,255,255,0.80)';
+          bar.style.background = 'transparent';
+        });
+        bar.addEventListener('focusout', () => {
+          delete bar.dataset.focused;
+          bar.style.borderColor = 'rgba(255,255,255,0.12)';
+          bar.style.background = 'transparent';
+        });
+      });
+    })();
+  </script>
+
+  <!-- Quick Buy Setup toggle JS for preview.html -->
+  <script>
+    window._pvQbsOpen = false;
+
+    function pvToggleQBS(e) {
+      e.stopPropagation();
+      window._pvQbsOpen = !window._pvQbsOpen;
+      const modal = document.getElementById('pv-quick-buy-setup');
+      const btn   = document.getElementById('pv-copy-ca-settings-btn');
+      if (modal) modal.style.display = window._pvQbsOpen ? 'flex' : 'none';
+      if (btn)   btn.style.background = window._pvQbsOpen ? 'rgba(255,255,255,0.10)' : 'transparent';
+    }
+
+    function pvCloseQBS() {
+      window._pvQbsOpen = false;
+      const modal = document.getElementById('pv-quick-buy-setup');
+      const btn   = document.getElementById('pv-copy-ca-settings-btn');
+      if (modal) modal.style.display = 'none';
+      if (btn)   btn.style.background = 'transparent';
+      for(var i=0;i<4;i++){
+        var wp=document.getElementById('pv-qbs-wallet-panel-'+i);
+        var pp=document.getElementById('pv-qbs-preset-panel-'+i);
+        if(wp) wp.style.display='none';
+        if(pp) pp.style.display='none';
+      }
+    }
+
+    function pvQbsCloseAllSubs(exceptId) {
+      for(var i=0;i<4;i++){
+        var wp=document.getElementById('pv-qbs-wallet-panel-'+i);
+        var pp=document.getElementById('pv-qbs-preset-panel-'+i);
+        var wc=document.querySelector('.pv-qbs-chev-'+i);
+        var pc=document.querySelector('.pv-qbs-pchev-'+i);
+        if(wp && 'pv-qbs-wallet-panel-'+i!==exceptId){ wp.style.display='none'; if(wc) wc.style.transform='none'; }
+        if(pp && 'pv-qbs-preset-panel-'+i!==exceptId){ pp.style.display='none'; if(pc) pc.style.transform='none'; }
+      }
+    }
+
+    function pvQbsToggleWallet(row, e) {
+      e.stopPropagation();
+      var panel = document.getElementById('pv-qbs-wallet-panel-'+row);
+      var chev  = document.querySelector('.pv-qbs-chev-'+row);
+      var isOpen = panel.style.display === 'block';
+      pvQbsCloseAllSubs(isOpen ? null : 'pv-qbs-wallet-panel-'+row);
+      panel.style.display = isOpen ? 'none' : 'block';
+      if(chev) chev.style.transform = isOpen ? 'none' : 'rotate(180deg)';
+    }
+
+    function pvQbsTogglePreset(row, e) {
+      e.stopPropagation();
+      var panel = document.getElementById('pv-qbs-preset-panel-'+row);
+      var chev  = document.querySelector('.pv-qbs-pchev-'+row);
+      var isOpen = panel.style.display === 'block';
+      pvQbsCloseAllSubs(isOpen ? null : 'pv-qbs-preset-panel-'+row);
+      panel.style.display = isOpen ? 'none' : 'block';
+      if(chev) chev.style.transform = isOpen ? 'none' : 'rotate(180deg)';
+    }
+
+    function pvQbsPickWallet(el) {
+      var row = el.dataset.row;
+      var idx = parseInt(el.dataset.idx);
+      var panel = document.getElementById('pv-qbs-wallet-panel-'+row);
+      var rows = panel.querySelectorAll('.pv-qbs-wallet-row');
+      rows.forEach(function(r, i) {
+        var radio = r.lastElementChild;
+        if(i === idx) {
+          radio.style.background='#ffce4f'; radio.style.border='none';
+          if(!radio.querySelector('div')){ var d=document.createElement('div'); d.style.cssText='width:3px;height:3px;border-radius:50%;background:#1a1a1a'; radio.appendChild(d); }
+        } else {
+          radio.style.background='transparent'; radio.style.border='1px solid rgba(255,255,255,0.2)';
+          var d=radio.querySelector('div'); if(d) d.remove();
+        }
+      });
+      panel.style.display='none';
+      var chev=document.querySelector('.pv-qbs-chev-'+row); if(chev) chev.style.transform='none';
+    }
+
+    function pvQbsPickPreset(el) {
+      var row = el.dataset.row;
+      var idx = parseInt(el.dataset.idx);
+      var panel = document.getElementById('pv-qbs-preset-panel-'+row);
+      var rows = panel.querySelectorAll('[data-idx]');
+      rows.forEach(function(r, i) {
+        var radio = r.lastElementChild;
+        if(i === idx) {
+          radio.style.background='#ffce4f'; radio.style.border='none';
+          if(!radio.querySelector('div')){ var d=document.createElement('div'); d.style.cssText='width:3px;height:3px;border-radius:50%;background:#1a1a1a'; radio.appendChild(d); }
+        } else {
+          radio.style.background='transparent'; radio.style.border='1px solid rgba(255,255,255,0.2)';
+          var d=radio.querySelector('div'); if(d) d.remove();
+        }
+      });
+      panel.style.display='none';
+      var chev=document.querySelector('.pv-qbs-pchev-'+row); if(chev) chev.style.transform='none';
+    }
+
+    // Close on outside click
+    document.addEventListener('mousedown', function(e) {
+      if (!window._pvQbsOpen) return;
+      const wrapper = document.getElementById('pv-copy-ca-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) pvCloseQBS();
+    });
+  </script>
+
+</body>
+</html>
